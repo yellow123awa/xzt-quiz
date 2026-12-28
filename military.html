@@ -1,0 +1,1527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>选择题练习</title>
+  <style>
+    :root {
+      --bg: #f3f5fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #ecfdf3;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 10px 35px rgba(31, 41, 55, .07), 0 2px 6px rgba(31, 41, 55, .04);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #e9f0ff, transparent 38%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
+        "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    button { font-family: inherit; }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+    }
+
+    .header { margin-bottom: 18px; }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 6px 0;
+      font-size: clamp(22px, 4vw, 30px);
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .bank-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(37, 99, 235, .12);
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .view-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .view-title {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .counter {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .score-chip {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .progress-track {
+      height: 8px;
+      margin: 12px 0 18px;
+      border-radius: 99px;
+      background: #e9eefc;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      transition: width .25s ease;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tag.multi {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .tag.review {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .tag.judge {
+      background: #ecfeff;
+      color: #0e7490;
+    }
+
+    .tag.fill {
+      background: #fdf2f8;
+      color: #be185d;
+    }
+
+    .question {
+      margin: 6px 0 16px;
+      font-size: clamp(16px, 2.2vw, 19px);
+      font-weight: 650;
+      line-height: 1.75;
+    }
+
+    .hint {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fill-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .fill-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .fill-input:focus {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+    }
+
+    .fill-input:disabled {
+      background: #f9fafb;
+      color: #374151;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: inherit;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.65;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, transform .1s ease;
+    }
+
+    .option:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option:active:not(:disabled) { transform: scale(.995); }
+
+    .option:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .option-key {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .option.multi .option-key { border-radius: 7px; }
+
+    .option-text { flex: 1; }
+
+    .option.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option.selected .option-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option.correct {
+      border-color: #86efac;
+      background: var(--green-soft);
+    }
+
+    .option.correct .option-key {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .option.wrong {
+      border-color: #fca5a5;
+      background: var(--red-soft);
+    }
+
+    .option.wrong .option-key {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid;
+      border-radius: 14px;
+    }
+
+    .feedback.ok {
+      border-color: #bbf7d0;
+      background: var(--green-soft);
+    }
+
+    .feedback.bad {
+      border-color: #fecaca;
+      background: var(--red-soft);
+    }
+
+    .feedback.skipped {
+      border-color: #fde68a;
+      background: var(--amber-soft);
+    }
+
+    .feedback-title {
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+
+    .feedback.ok .feedback-title { color: var(--green); }
+    .feedback.bad .feedback-title { color: var(--red); }
+    .feedback.skipped .feedback-title { color: var(--amber); }
+
+    .answer-line {
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .answer-line strong { font-weight: 800; }
+
+    .explanation {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(15, 23, 42, .16);
+      color: #374151;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .explanation strong { color: #111827; font-weight: 800; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .15s ease, box-shadow .15s ease, transform .1s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, .25);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+    .btn-primary:disabled {
+      background: #c7d2fe;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn-ghost:hover:not(:disabled) { background: #f9fafb; }
+    .btn-ghost:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* 主界面 */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .home-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 132px;
+      padding: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .home-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 14px 36px rgba(31, 41, 55, .10);
+    }
+
+    .home-card.primary-home {
+      background: linear-gradient(145deg, #ffffff 0%, #f0f6ff 100%);
+      border-color: #bfdbfe;
+    }
+
+    .home-icon {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .home-card:not(.primary-home) .home-icon {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .home-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .home-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .home-desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .home-arrow {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 22px;
+    }
+
+    .home-note {
+      margin: 14px 2px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    /* 错题库 */
+    .wrong-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .wrong-head h2 {
+      margin: 0;
+      font-size: clamp(22px, 3.5vw, 28px);
+    }
+
+    .wrong-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .wrong-item {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .wrong-stem {
+      margin: 6px 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .wrong-answer {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .wrong-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      padding: 30px 12px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      margin: 10px 0 4px;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .empty-state p { margin: 0 0 16px; font-size: 14px; }
+
+    .empty-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .result-card h2 {
+      margin: 4px 0 0;
+      font-size: clamp(22px, 3.5vw, 28px);
+    }
+
+    .result-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .score-number {
+      color: var(--primary);
+      font-size: clamp(46px, 10vw, 76px);
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .score-number span {
+      color: var(--muted);
+      font-size: .42em;
+      font-weight: 800;
+    }
+
+    .result-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .review {
+      margin-top: 20px;
+    }
+
+    .review-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .review-item {
+      margin-top: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .review-stem {
+      margin: 6px 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .review-answer {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .all-correct {
+      margin: 14px 0 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .link-btn {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .link-btn:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+    @media (max-width: 620px) {
+      .home-grid { grid-template-columns: 1fr; }
+      .home-card { min-height: 112px; }
+    }
+
+    @media (max-width: 520px) {
+      .page { padding: 18px 12px 32px; }
+      .card { padding: 16px; border-radius: 16px; }
+      .actions .btn { flex: 1 1 100%; }
+      .result-head { align-items: flex-start; }
+      .home-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="eyebrow" id="pageEyebrow">选择题练习</div>
+      <h1 id="pageTitle">学习题库</h1>
+      <p class="subtitle" id="pageSubtitle">选择题练习 · 每轮 20 题 · 随机抽题 · 答完即时显示答案</p>
+      <div class="bank-meta" id="bankMeta"></div>
+    </header>
+
+    <main class="app" id="app"></main>
+
+    <footer class="footer">
+      <span id="footerRule">每轮 20 题；做过的题会尽量不重复。</span>
+      <button type="button" class="link-btn" id="resetUsedBtn">重置当前科目抽题记录</button>
+    </footer>
+  </div>
+
+  <script id="question-bank" type="application/json">{"meta":{"title":"军事理论 选择题练习","subject":"军事理论","source":"20251223-肖占中军事题库-修订版（1-5章）","version":"1.1","total":349,"chapters":["第一章","第二章","第三章","第四章","第五章"],"chapterCounts":{"第一章":60,"第二章":75,"第三章":78,"第四章":67,"第五章":69},"typeCounts":{"single":95,"multi":74,"judge":114,"fill":66},"note":"已从 XLS 提取单选题、多选题、判断题、填空题；每题配有简要考点解析。","storage":{"used":"xzt-military-used-v1","reviewUsed":"xzt-military-wrong-review-used-v1","wrong":"xzt-military-wrong-v1"},"homeRule":"每轮 20 题：第一章至第五章各 4 题","rule":"每轮抽 20 题：第一章至第五章各 4 题；做过的题会尽量不重复。","eyebrow":"第一章—第五章","coverageLabel":"覆盖 第一章—第五章"},"questions":[{"chapter":"第一章","stem":"中国的国防类型是哪种？","options":[{"label":"A","text":"扩张型"},{"label":"B","text":"防御型"},{"label":"C","text":"联盟型"},{"label":"D","text":"中立型"}],"answer":"B","type":"single","kind":"single","source_number":"1","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-c857feb8065c","explanation":"本题考查「第一章·中国国防」。题干的关键信息对应“防御型”，其他选项不符合题干限定。"},{"chapter":"第一章","stem":"国防巩固的根本是什么？","options":[{"label":"A","text":"政治清明"},{"label":"B","text":"经济发达"},{"label":"C","text":"文化繁荣"},{"label":"D","text":"武力强大"}],"answer":"A","type":"single","kind":"single","source_number":"2","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-2949cb24ad65","explanation":"本题考查「第一章·中国国防」。题干的关键信息对应“政治清明”，其他选项不符合题干限定。"},{"chapter":"第一章","stem":"下列不属于我国古代国防工程范畴的是哪项？","options":[{"label":"A","text":"城池"},{"label":"B","text":"长城"},{"label":"C","text":"京杭大运河"},{"label":"D","text":"兵工厂"}],"answer":"D","type":"single","kind":"single","source_number":"3","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-e85d83b7f386","explanation":"本题考查「第一章·中国国防」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“兵工厂”。"},{"chapter":"第一章","stem":"我国古代的国防工程中，建设时间最早，数量最多的是什么？","options":[{"label":"A","text":"城池"},{"label":"B","text":"长城"},{"label":"C","text":"京杭大运河"},{"label":"D","text":"海防要塞"}],"answer":"A","type":"single","kind":"single","source_number":"4","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-76dedfcb27f2","explanation":"本题考查「第一章·中国国防」。题干的关键信息对应“城池”，其他选项不符合题干限定。"},{"chapter":"第一章","stem":"国防强盛的基础是什么？","options":[{"label":"A","text":"政治开明"},{"label":"B","text":"军事科技发展"},{"label":"C","text":"军队人才培养"},{"label":"D","text":"经济发展"}],"answer":"D","type":"single","kind":"single","source_number":"5","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-bb35fdbed334","explanation":"本题考查「第一章·中国国防」。题干的关键信息对应“经济发展”，其他选项不符合题干限定。"},{"chapter":"第一章","stem":"下列哪一项是国防法规区别于其他法律一般特性的特有属性？","options":[{"label":"A","text":"普遍的适用性"},{"label":"B","text":"调整对象的特殊性"},{"label":"C","text":"鲜明的阶级性"},{"label":"D","text":"严格的强制性"}],"answer":"B","type":"single","kind":"single","source_number":"6","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-9d0d7eec0ea9","explanation":"本题考查「第一章·中国国防」。题干的关键信息对应“调整对象的特殊性”，其他选项不符合题干限定。"},{"chapter":"第一章","stem":"以下关于国防教育的对象的描述，正确的是哪项？","options":[{"label":"A","text":"国防教育的对象只有学生"},{"label":"B","text":"国防教育的对象只有高校学生"},{"label":"C","text":"国防教育的对象包括全体公民"},{"label":"D","text":"国防教育的对象只有符合征兵条件的人"}],"answer":"C","type":"single","kind":"single","source_number":"7","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-895e1c58322d","explanation":"本题考查「第一章·中国国防」。题干的关键信息对应“国防教育的对象包括全体公民”，其他选项不符合题干限定。"},{"chapter":"第一章","stem":"国防所维护的国家利益主要是指什么？","options":[{"label":"A","text":"政治利益"},{"label":"B","text":"经济利益"},{"label":"C","text":"外交利益"},{"label":"D","text":"安全利益"}],"answer":"D","type":"single","kind":"single","source_number":"8","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-a58b0d1c7b2d","explanation":"本题考查「第一章·中国国防」。题干的关键信息对应“安全利益”，其他选项不符合题干限定。"},{"chapter":"第一章","stem":"下列关于公民的国防义务的描述，哪一项是错误的？","options":[{"label":"A","text":"依照法律服兵役和参加民兵组织是中华人民共和国公民的光荣义务"},{"label":"B","text":"积极参与和支持国防建设是每一个公民应尽的义务"},{"label":"C","text":"所有年满18周岁的男性公民，都可以服兵役"},{"label":"D","text":"如有服兵役义务的公民拒绝、逃避征集的，政府可以做出其两年内不得被录取为国家公务员、国有企业职工，不得出国或者升学的决定"}],"answer":"C","type":"single","kind":"single","source_number":"9","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-057faa9571a1","explanation":"本题考查「第一章·中国国防」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“所有年满18周岁的男性公民，都可以服兵役”。"},{"chapter":"第一章","stem":"每年九月的第几个星期六为“全民国防教育日”？","options":[{"label":"A","text":"第一"},{"label":"B","text":"第二"},{"label":"C","text":"第三"},{"label":"D","text":"第四"}],"answer":"C","type":"single","kind":"single","source_number":"10","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-10b4e8875e8d","explanation":"本题考查「第一章·中国国防」。题干的关键信息对应“第三”，其他选项不符合题干限定。"},{"chapter":"第一章","stem":"以下哪项不是新时代中国国防的鲜明特征？","options":[{"label":"A","text":"永不称霸"},{"label":"B","text":"永不扩张"},{"label":"C","text":"永不谋求势力范围"},{"label":"D","text":"永不干涉他国内政"}],"answer":"D","type":"single","kind":"single","source_number":"11","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-c7ae32be4784","explanation":"本题考查「第一章·中国国防」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“永不干涉他国内政”。"},{"chapter":"第一章","stem":"下列不属于《中华人民共和国国防法》规定的中华人民共和国武装力量的是哪项？","options":[{"label":"A","text":"中国人民解放军"},{"label":"B","text":"中国民兵"},{"label":"C","text":"中国人民武装警察部队"},{"label":"D","text":"公务员"}],"answer":"D","type":"single","kind":"single","source_number":"12","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-186c58af5968","explanation":"本题考查「第一章·中国国防」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“公务员”。"},{"chapter":"第一章","stem":"下列关于国防动员的描述，哪一项是错误的？","options":[{"label":"A","text":"国防动员的行为主体是国家"},{"label":"B","text":"国防动员涉及社会和经济的各个领域"},{"label":"C","text":"武装力量动员包括人民警察动员"},{"label":"D","text":"信息资源动员是国防动员的一项重要内容"}],"answer":"C","type":"single","kind":"single","source_number":"13","source_category":"肖占中-20251208/第一章/单选题","difficulty":"","id":"m-c7b786e655dc","explanation":"本题考查「第一章·中国国防」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“武装力量动员包括人民警察动员”。"},{"chapter":"第一章","stem":"就动员内容来讲，下列不属于国防动员的是哪项？","options":[{"label":"A","text":"武装力量动员"},{"label":"B","text":"人民防空动员"},{"label":"C","text":"大学生动员"},{"label":"D","text":"交通运输动员"}],"answer":"C","type":"single","kind":"single","source_number":"14","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-232da63c31cc","explanation":"本题考查「第一章·中国国防」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“大学生动员”。"},{"chapter":"第一章","stem":"以下不属于学生军训的意义的是哪项？","options":[{"label":"A","text":"法定的公民义务"},{"label":"B","text":"准备战争"},{"label":"C","text":"加强国防后备力量建设"},{"label":"D","text":"提高学生素质"}],"answer":"B","type":"single","kind":"single","source_number":"15","source_category":"肖占中-20251208/第一章/单选题","difficulty":"普通","id":"m-fc62cc12a9e9","explanation":"本题考查「第一章·中国国防」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“准备战争”。"},{"chapter":"第二章","stem":"两极格局的国际战略形势彻底终结的标志是以下哪一项？","options":[{"label":"A","text":"雅尔塔体系的建立"},{"label":"B","text":"东欧剧变"},{"label":"C","text":"“9·11”事件"},{"label":"D","text":"苏联解体"}],"answer":"D","type":"single","kind":"single","source_number":"16","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-0a1f86fa7ebb","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“苏联解体”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"中国国土陆地总面积约为多少？","options":[{"label":"A","text":"960万平方千米"},{"label":"B","text":"300万平方千米"},{"label":"C","text":"1260万平方千米"},{"label":"D","text":"43万平方千米"}],"answer":"A","type":"single","kind":"single","source_number":"17","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-e058a053a344","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“960万平方千米”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"与我国陆地接壤的国家有多少个？","options":[{"label":"A","text":"13个"},{"label":"B","text":"14个"},{"label":"C","text":"15个"},{"label":"D","text":"16个"}],"answer":"B","type":"single","kind":"single","source_number":"18","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-d865670cf66e","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“14个”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"民族复兴的根基是什么？","options":[{"label":"A","text":"法制健全"},{"label":"B","text":"经济发展"},{"label":"C","text":"社会稳定"},{"label":"D","text":"国家安全"}],"answer":"D","type":"single","kind":"single","source_number":"19","source_category":"肖占中-20251208/第二章/单选题","difficulty":"","id":"m-bf6da736f6a9","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“国家安全”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"以下哪项属于传统安全范畴？","options":[{"label":"A","text":"经济安全"},{"label":"B","text":"国土安全"},{"label":"C","text":"科技安全"},{"label":"D","text":"社会安全"}],"answer":"B","type":"single","kind":"single","source_number":"20","source_category":"","difficulty":"","id":"m-4e7e73d22a36","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“国土安全”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"军事战略主要通过对哪方面的建设和运用来达成既定的政治目的？","options":[{"label":"A","text":"战略方针"},{"label":"B","text":"军事力量"},{"label":"C","text":"战略手段"},{"label":"D","text":"战略环境"}],"answer":"B","type":"single","kind":"single","source_number":"21","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-3afaa65cade4","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“军事力量”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"战略思想是对待军事斗争特别是哪个方面的根本立场和态度？","options":[{"label":"A","text":"战略方针"},{"label":"B","text":"战争问题"},{"label":"C","text":"战略环境"},{"label":"D","text":"军事力量"}],"answer":"B","type":"single","kind":"single","source_number":"22","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-4960d3668658","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“战争问题”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"以下哪项是对战略环境有直接影响的因素？","options":[{"label":"A","text":"国家的地理环境"},{"label":"B","text":"政治环境"},{"label":"C","text":"国家的地理环境、政治环境和综合国力状况"},{"label":"D","text":"经济情况"}],"answer":"C","type":"single","kind":"single","source_number":"23","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-82a298dacfb9","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“国家的地理环境、政治环境和综合国力状况”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"下列不与我国陆地接壤的国家是哪个？","options":[{"label":"A","text":"朝鲜"},{"label":"B","text":"蒙古"},{"label":"C","text":"不丹"},{"label":"D","text":"韩国"}],"answer":"D","type":"single","kind":"single","source_number":"24","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-27e6e4e73164","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“韩国”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"在军事领域里，层次最高，指挥的范围最广，各项工作的“龙头”和总纲，各种活动的依据是什么？","options":[{"label":"A","text":"战术"},{"label":"B","text":"战略"},{"label":"C","text":"方针"},{"label":"D","text":"方法"}],"answer":"B","type":"single","kind":"single","source_number":"25","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-a872b8debb00","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“战略”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"从国际战略环境的角度看，是什么战争严重损害了现行国际秩序。","options":[{"label":"A","text":"阿富汗战争"},{"label":"B","text":"伊拉克战争"},{"label":"C","text":"9·11事件"},{"label":"D","text":"两伊战争"}],"answer":"B","type":"single","kind":"single","source_number":"26","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-7d0b8a699811","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“伊拉克战争”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"国家安全的价值核心是什么？","options":[{"label":"A","text":"政治安全"},{"label":"B","text":"国土安全"},{"label":"C","text":"经济安全"},{"label":"D","text":"文化安全"}],"answer":"A","type":"single","kind":"single","source_number":"27","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-890bca3a16b7","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“政治安全”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"国家生存发展的必要前提是什么？","options":[{"label":"A","text":"文化"},{"label":"B","text":"经济"},{"label":"C","text":"政治"},{"label":"D","text":"国土"}],"answer":"D","type":"single","kind":"single","source_number":"28","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-14674eb3fe1c","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“国土”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"当今国际社会的最大威胁是什么？","options":[{"label":"A","text":"局部战争"},{"label":"B","text":"国际恐怖主义"},{"label":"C","text":"政治的不稳定"},{"label":"D","text":"经济停滞"}],"answer":"B","type":"single","kind":"single","source_number":"29","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-0caee52ee0f4","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“国际恐怖主义”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"国家安全的坚强保障是什么？","options":[{"label":"A","text":"社会安全"},{"label":"B","text":"信息安全"},{"label":"C","text":"科技安全"},{"label":"D","text":"文化安全"}],"answer":"C","type":"single","kind":"single","source_number":"30","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-70183bf02e30","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“科技安全”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"国家安全的新质内涵是什么？","options":[{"label":"A","text":"信息安全"},{"label":"B","text":"科技安全"},{"label":"C","text":"生态安全"},{"label":"D","text":"文化安全"}],"answer":"A","type":"single","kind":"single","source_number":"31","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-effece8e9181","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“信息安全”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"环绕中国大陆边缘的海,自北至南依次为哪些？","options":[{"label":"A","text":"黄海、渤海、东海和南海"},{"label":"B","text":"渤海、黄海、东海和南海"},{"label":"C","text":"东海、渤海、黄海和南海"},{"label":"D","text":"渤海、东海、黄海和南海"}],"answer":"B","type":"single","kind":"single","source_number":"32","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-d6be93e2ce6e","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“渤海、黄海、东海和南海”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"以下关于我国地缘环境的描述，哪些是错误的？","options":[{"label":"A","text":"中国国土大部分地处地球中纬度"},{"label":"B","text":"中国国土最南境在广东省南沙群岛的曾母暗沙附近"},{"label":"C","text":"中国国土最北境在黑龙江省的黑龙江和乌苏里江的主航道汇合处"},{"label":"D","text":"最西境在新疆维吾尔自治区的帕米尔高原上"}],"answer":"B","type":"single","kind":"single","source_number":"33","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-b5204401b25f","explanation":"本题考查「第二章·国家安全」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“中国国土最南境在广东省南沙群岛的曾母暗沙附近”。"},{"chapter":"第二章","stem":"以下哪个选项是第一个国际战略格局正式形成的标志？","options":[{"label":"A","text":"维也纳会议召开"},{"label":"B","text":"美国的南北战争"},{"label":"C","text":"意大利与德国的统一战争"},{"label":"D","text":"俄国农奴制改革"}],"answer":"A","type":"single","kind":"single","source_number":"34","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-74de3d3f93e0","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“维也纳会议召开”，其他选项不符合题干限定。"},{"chapter":"第二章","stem":"最终导致了两极对立的世界战略格局的体系是哪个？","options":[{"label":"A","text":"凡尔赛-华盛顿体系"},{"label":"B","text":"雅尔塔体系"},{"label":"C","text":"布雷顿森林体系"},{"label":"D","text":"一超多强体系"}],"answer":"B","type":"single","kind":"single","source_number":"35","source_category":"肖占中-20251208/第二章/单选题","difficulty":"普通","id":"m-dd1f4f22fd1a","explanation":"本题考查「第二章·国家安全」。题干的关键信息对应“雅尔塔体系”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"以下哪个选项不是军事思想的基本特征？","options":[{"label":"A","text":"阶级性"},{"label":"B","text":"实践性"},{"label":"C","text":"单一性"},{"label":"D","text":"时代性"}],"answer":"C","type":"single","kind":"single","source_number":"36","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-f4b824c4a032","explanation":"本题考查「第三章·军事思想」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“单一性”。"},{"chapter":"第三章","stem":"军事思想的来源是什么？","options":[{"label":"A","text":"战争和军事实践"},{"label":"B","text":"继承和借鉴优秀成果"},{"label":"C","text":"新的生产力和生产关系"},{"label":"D","text":"激烈尖锐的相互对抗竞争"}],"answer":"A","type":"single","kind":"single","source_number":"37","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-167c9ecb3437","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“战争和军事实践”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"以下关于军事思想发展的基本规律的描述，哪项是错误的？","options":[{"label":"A","text":"军事实践的发展依赖于军事思想的发展"},{"label":"B","text":"军事思想在激烈尖锐的相互对抗竞争中发展"},{"label":"C","text":"军事思想在继承和借鉴优秀成果中发展"},{"label":"D","text":"军事思想在与哲学思想的相互促进中发展"}],"answer":"A","type":"single","kind":"single","source_number":"38","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-d4a49c796153","explanation":"本题考查「第三章·军事思想」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“军事实践的发展依赖于军事思想的发展”。"},{"chapter":"第三章","stem":"以下哪项不是研究战争和军事问题的基本方法？","options":[{"label":"A","text":"着眼政治, 从政治本质上进行研究"},{"label":"B","text":"注意特点和发展, 具体地历史地进行研究"},{"label":"C","text":"分析矛盾, 运用对立统一的观点进行研究"},{"label":"D","text":"针对经济，研究经济因素对战争的影响"}],"answer":"D","type":"single","kind":"single","source_number":"39","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-a9e2e1f0fda2","explanation":"本题考查「第三章·军事思想」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“针对经济，研究经济因素对战争的影响”。"},{"chapter":"第三章","stem":"近代前期外国军事思想发展是在哪个时期？","options":[{"label":"A","text":"17世纪中叶至18世纪下半叶"},{"label":"B","text":"18世纪末至19世纪下半叶"},{"label":"C","text":"19世纪末至20世纪中叶"},{"label":"D","text":"16世纪中叶到18世纪中叶"}],"answer":"A","type":"single","kind":"single","source_number":"40","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-6906fd4b8f1f","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“17世纪中叶至18世纪下半叶”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"近代中期外国军事思想发展是在哪个时期？","options":[{"label":"A","text":"17世纪中叶至18世纪下半叶"},{"label":"B","text":"18世纪末至19世纪下半叶"},{"label":"C","text":"19世纪末至20世纪中叶"},{"label":"D","text":"16世纪中叶到18世纪中叶"}],"answer":"B","type":"single","kind":"single","source_number":"41","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-a1d681633d0a","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“18世纪末至19世纪下半叶”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"近代后期外国军事思想发展是在哪个时期？","options":[{"label":"A","text":"17世纪中叶至18世纪下半叶"},{"label":"B","text":"18世纪末至19世纪下半叶"},{"label":"C","text":"19世纪末至20世纪中叶"},{"label":"D","text":"16世纪中叶到18世纪中叶"}],"answer":"C","type":"single","kind":"single","source_number":"42","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-71d8e60bdfa0","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“19世纪末至20世纪中叶”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"以下哪项不是外国军事思想的特点？","options":[{"label":"A","text":"具有较强的创新开放性"},{"label":"B","text":"军事思想形成起步较晚"},{"label":"C","text":"深受西方传统文化影响"},{"label":"D","text":"受到中国军事思想的影响"}],"answer":"D","type":"single","kind":"single","source_number":"43","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-7bfe2e449dc2","explanation":"本题考查「第三章·军事思想」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“受到中国军事思想的影响”。"},{"chapter":"第三章","stem":"谁在世界军事思想发展史上第一次比较正确地说明了战争是社会政治现象？","options":[{"label":"A","text":"拿破仑"},{"label":"B","text":"克劳塞维茨"},{"label":"C","text":"华盛顿"},{"label":"D","text":"林肯"}],"answer":"B","type":"single","kind":"single","source_number":"44","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-6eae8b792581","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“克劳塞维茨”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"以下哪项不是克劳塞维茨所认为的战略的构成因素？","options":[{"label":"A","text":"经济"},{"label":"B","text":"精神"},{"label":"C","text":"物质"},{"label":"D","text":"地理"}],"answer":"A","type":"single","kind":"single","source_number":"45","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-d2ee8dc70548","explanation":"本题考查「第三章·军事思想」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“经济”。"},{"chapter":"第三章","stem":"以下关于中国古代对战争起源的基本看法的描述，哪项是正确的？","options":[{"label":"A","text":"奴隶社会认为战争是历史发展到一定阶段的产物"},{"label":"B","text":"《吕氏春秋》作者认为,战争起因于人的争斗本性,有人类存在就有战争"},{"label":"C","text":"古代在战争起因的认识上,是从唯物论向唯心论逐步靠拢的"},{"label":"D","text":"古代人对战争起因的看法是以当时的背景为基础的，对今天深入研究这个问题没有价值"}],"answer":"B","type":"single","kind":"single","source_number":"46","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-b1852413df28","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“《吕氏春秋》作者认为,战争起因于人的争斗本性,有人类存在就有战争”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"以下哪个选项不是中国古代军事思想的主要特点？","options":[{"label":"A","text":"历史悠久, 著述丰厚"},{"label":"B","text":"崇尚道义, 追求和平"},{"label":"C","text":"注重谋略, 力求智取"},{"label":"D","text":"就事论事，微观分析"}],"answer":"D","type":"single","kind":"single","source_number":"47","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-6ca1169ccb03","explanation":"本题考查「第三章·军事思想」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“就事论事，微观分析”。"},{"chapter":"第三章","stem":"以下哪个选项不是《孙子兵法》中提出的作战思想？","options":[{"label":"A","text":"夺取战场主动权"},{"label":"B","text":"出奇制胜"},{"label":"C","text":"用军纪、军法统一军队的行动"},{"label":"D","text":"避实击虚"}],"answer":"C","type":"single","kind":"single","source_number":"48","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-939a97403b63","explanation":"本题考查「第三章·军事思想」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“用军纪、军法统一军队的行动”。"},{"chapter":"第三章","stem":"毛泽东军事思想产生于下列哪个时期？","options":[{"label":"A","text":"1927年至1935年"},{"label":"B","text":"1935年至1945年"},{"label":"C","text":"1921年至1927年"},{"label":"D","text":"1945年至1949年"}],"answer":"A","type":"single","kind":"single","source_number":"49","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-22e3ea3f7c92","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“1927年至1935年”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"毛泽东军事思想科学体系的建立是在哪个时期？","options":[{"label":"A","text":"1927年至1935年"},{"label":"B","text":"1935年至1945年"},{"label":"C","text":"1921年至1927年"},{"label":"D","text":"1945年至1949年"}],"answer":"B","type":"single","kind":"single","source_number":"50","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-908531783dd0","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“1935年至1945年”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"毛泽东研究和指导战争的方法论,归结到一点,也是最根本的一点是什么？","options":[{"label":"A","text":"按照历史的观点研究指导战争"},{"label":"B","text":"坚持辩证的观点研究指导战争"},{"label":"C","text":"一切从战争的客观实际出发,具体情况具体分析,实事求是地研究和指导战争"},{"label":"D","text":"运用阶级分析的方法研究指导战争"}],"answer":"C","type":"single","kind":"single","source_number":"51","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-fe31df5c1e90","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“一切从战争的客观实际出发,具体情况具体分析,实事求是地研究和指导战争”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"以毛泽东为主要代表的中国共产党人关于建设人民军队的指导思想是什么？","options":[{"label":"A","text":"人民军队思想"},{"label":"B","text":"人民战争思想"},{"label":"C","text":"人民战争战略战术思想"},{"label":"D","text":"国防建设思想"}],"answer":"A","type":"single","kind":"single","source_number":"52","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-741890269e1b","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“人民军队思想”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"处理无产阶级政党和无产阶级军队之间关系的根本原则是什么？","options":[{"label":"A","text":"实行强有力的革命政治工作"},{"label":"B","text":"确立党对军队的绝对领导"},{"label":"C","text":"坚持全心全意为人民服务"},{"label":"D","text":"实行集中指导下的民主制度"}],"answer":"B","type":"single","kind":"single","source_number":"53","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-86372bad09a0","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“确立党对军队的绝对领导”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"以下哪项不是人民战争思想的主要内容？","options":[{"label":"A","text":"坚持党对人民战争的统一领导"},{"label":"B","text":"充分动员、组织、武装广大人民群众"},{"label":"C","text":"发挥人民军队的骨干力量作用"},{"label":"D","text":"实行强有力的革命政治工作"}],"answer":"D","type":"single","kind":"single","source_number":"54","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-a48802ce61de","explanation":"本题考查「第三章·军事思想」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“实行强有力的革命政治工作”。"},{"chapter":"第三章","stem":"习近平强军思想强调，人民军队的鲜明特色和政治优势是什么？","options":[{"label":"A","text":"听党指挥"},{"label":"B","text":"作风优良"},{"label":"C","text":"能打胜仗"},{"label":"D","text":"军民融合"}],"answer":"B","type":"single","kind":"single","source_number":"55","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-1afe41019ecb","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“作风优良”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"习近平强军思想强调，新时代坚持和发展中国特色社会主义、实现中华民族伟大复兴的战略支撑是什么？","options":[{"label":"A","text":"国防和军队现代化"},{"label":"B","text":"确保部队绝对忠诚、绝对纯洁、绝对可靠"},{"label":"C","text":"巩固国防和强大人民军队"},{"label":"D","text":"构建中国特色现代作战体系"}],"answer":"C","type":"single","kind":"single","source_number":"56","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-548710441e24","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“巩固国防和强大人民军队”，其他选项不符合题干限定。"},{"chapter":"第三章","stem":"习近平强军思想强调，强军的必由之路是什么？","options":[{"label":"A","text":"改革"},{"label":"B","text":"创新"},{"label":"C","text":"发展"},{"label":"D","text":"稳定"}],"answer":"A","type":"single","kind":"single","source_number":"57","source_category":"肖占中-20251208/第三章/单选题","difficulty":"普通","id":"m-30d19e45c399","explanation":"本题考查「第三章·军事思想」。题干的关键信息对应“改革”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"根据毛泽东给出的战争的定义，战争是从什么时候就开始了的？","options":[{"label":"A","text":"有私有财产和有阶级以来"},{"label":"B","text":"封建社会开始之时"},{"label":"C","text":"有人类之时"},{"label":"D","text":"石器时代开始之时"}],"answer":"A","type":"single","kind":"single","source_number":"58","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-e4cbaa2f24aa","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“有私有财产和有阶级以来”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"根据毛泽东给出的战争的定义，战争不包括以下哪种类型？","options":[{"label":"A","text":"阶级和阶级"},{"label":"B","text":"民族和民族"},{"label":"C","text":"个人和个人"},{"label":"D","text":"国家和国家"}],"answer":"C","type":"single","kind":"single","source_number":"59","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-c399ebf1af5e","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“个人和个人”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"人类战争的形态正朝着什么时代发展？","options":[{"label":"A","text":"冷兵器战争"},{"label":"B","text":"信息化战争"},{"label":"C","text":"热兵器战争"},{"label":"D","text":"机械化战争"}],"answer":"B","type":"single","kind":"single","source_number":"60","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-b9153abab7df","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“信息化战争”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"新军事革命的物质基础是什么？","options":[{"label":"A","text":"士兵良好的身体素质"},{"label":"B","text":"创新的军事学说"},{"label":"C","text":"科学的体制编制"},{"label":"D","text":"先进的技术和武器装备系统"}],"answer":"D","type":"single","kind":"single","source_number":"61","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-678a2a59a984","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“先进的技术和武器装备系统”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"新军事革命的灵魂是什么？","options":[{"label":"A","text":"士兵良好的身体素质"},{"label":"B","text":"创新的军事学说"},{"label":"C","text":"科学的体制编制"},{"label":"D","text":"先进的技术和武器装备系统"}],"answer":"B","type":"single","kind":"single","source_number":"62","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-bd0d2633ace5","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“创新的军事学说”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"新军事革命的本质和核心是什么？","options":[{"label":"A","text":"信息化"},{"label":"B","text":"智能化"},{"label":"C","text":"多元化"},{"label":"D","text":"机动化"}],"answer":"A","type":"single","kind":"single","source_number":"63","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-cb9ea1cec731","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“信息化”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"波澜壮阔的世界新军事革命,技术积淀于哪个时期？","options":[{"label":"A","text":"20世纪末"},{"label":"B","text":"20世纪五六十年代"},{"label":"C","text":"21世纪初"},{"label":"D","text":"20世纪七八十年代"}],"answer":"D","type":"single","kind":"single","source_number":"64","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-e447a9bbb649","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“20世纪七八十年代”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"我军正式提出要积极推进中国特色军事变革是在哪一年？","options":[{"label":"A","text":"2001年"},{"label":"B","text":"2000年"},{"label":"C","text":"2015年"},{"label":"D","text":"1998年"}],"answer":"A","type":"single","kind":"single","source_number":"65","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-9e7371d20c4a","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“2001年”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"以下哪种武器可以较低成本达到类似天基动能武器的效果,可轻易穿越反导系统,打破战略平衡。","options":[{"label":"A","text":"智能武器"},{"label":"B","text":"高超音速武器"},{"label":"C","text":"核武器"},{"label":"D","text":"反导武器"}],"answer":"B","type":"single","kind":"single","source_number":"66","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-502724a4a93a","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“高超音速武器”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"工业时代的主导性战争形态是什么？","options":[{"label":"A","text":"机械化战争"},{"label":"B","text":"热兵器战争"},{"label":"C","text":"信息化战争"},{"label":"D","text":"冷兵器战争"}],"answer":"A","type":"single","kind":"single","source_number":"67","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-2454257351bf","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“机械化战争”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"以下哪项不是信息化战争的作战样式？","options":[{"label":"A","text":"情报战"},{"label":"B","text":"网络战"},{"label":"C","text":"智能战"},{"label":"D","text":"阵地战"}],"answer":"D","type":"single","kind":"single","source_number":"68","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-483248e71fc2","explanation":"本题考查「第四章·现代战争」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“阵地战”。"},{"chapter":"第四章","stem":"以下哪项不是信息作战理论的基础？","options":[{"label":"A","text":"军事信息化"},{"label":"B","text":"社会信息化"},{"label":"C","text":"物质装备智能化"},{"label":"D","text":"信息技术及其变革"}],"answer":"C","type":"single","kind":"single","source_number":"69","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-68a92c4a8052","explanation":"本题考查「第四章·现代战争」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“物质装备智能化”。"},{"chapter":"第四章","stem":"以下哪项不是信息作战系统的子系统？","options":[{"label":"A","text":"信息侦察系统"},{"label":"B","text":"信息生成系统"},{"label":"C","text":"信息指挥系统"},{"label":"D","text":"信息进攻系统"}],"answer":"B","type":"single","kind":"single","source_number":"70","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-b7d0556f7728","explanation":"本题考查「第四章·现代战争」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“信息生成系统”。"},{"chapter":"第四章","stem":"哪种信息作战系统被称为维持和保障信息作战必不可少的“神经脉络”？","options":[{"label":"A","text":"信息传输系统"},{"label":"B","text":"信息指挥系统"},{"label":"C","text":"信息防御系统"},{"label":"D","text":"信息进攻系统"}],"answer":"A","type":"single","kind":"single","source_number":"71","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-75e66330c038","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“信息传输系统”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"作战中所要打击的对象或所要夺取的地方是指什么？","options":[{"label":"A","text":"作战样式"},{"label":"B","text":"作战目标"},{"label":"C","text":"作战手段"},{"label":"D","text":"作战策略"}],"answer":"B","type":"single","kind":"single","source_number":"72","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-c1b2a0c29dc4","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“作战目标”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"在指挥自动化系统中，“神经中枢”是指哪个子系统？","options":[{"label":"A","text":"指挥系统"},{"label":"B","text":"控制系统"},{"label":"C","text":"通信系统"},{"label":"D","text":"计算机系统"}],"answer":"A","type":"single","kind":"single","source_number":"73","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-5a8dbeba8c42","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“指挥系统”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"在指挥自动化系统中，“大脑”是指哪个子系统？","options":[{"label":"A","text":"指挥系统"},{"label":"B","text":"控制系统"},{"label":"C","text":"通信系统"},{"label":"D","text":"计算机系统"}],"answer":"D","type":"single","kind":"single","source_number":"74","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-f558859d4b20","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“计算机系统”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"信息作战不包括以下哪项内容？","options":[{"label":"A","text":"确保信息优势"},{"label":"B","text":"适应信息环境"},{"label":"C","text":"扩散信息数量"},{"label":"D","text":"注重相关联系"}],"answer":"C","type":"single","kind":"single","source_number":"75","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-274ac03f1f8a","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“扩散信息数量”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"信息作战的强大动力和重要成因是什么？","options":[{"label":"A","text":"技术创新和理论牵引"},{"label":"B","text":"理论完善和改革深入"},{"label":"C","text":"对外扩张和军费支出"},{"label":"D","text":"经济发展和政治稳定"}],"answer":"A","type":"single","kind":"single","source_number":"76","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-a26e13e09b10","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“技术创新和理论牵引”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"以下哪项是衡量武器装备性能优劣和现代化水平高低的一个主要标志？","options":[{"label":"A","text":"武器装备的信息技术含量"},{"label":"B","text":"武器装备的数量"},{"label":"C","text":"武器装备的质量"},{"label":"D","text":"军人操作武器的熟练度"}],"answer":"A","type":"single","kind":"single","source_number":"77","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-0dd40554c97b","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“武器装备的信息技术含量”，其他选项不符合题干限定。"},{"chapter":"第四章","stem":"信息攻防战第一次登上战争舞台是在哪场战争中？","options":[{"label":"A","text":"伊拉克战争"},{"label":"B","text":"科索沃战争"},{"label":"C","text":"叙利亚战争"},{"label":"D","text":"阿富汗战争"}],"answer":"B","type":"single","kind":"single","source_number":"78","source_category":"肖占中-20251208/第四章/单选题","difficulty":"普通","id":"m-85513fc042d8","explanation":"本题考查「第四章·现代战争」。题干的关键信息对应“科索沃战争”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"以下哪项不是信息化装备的特征？","options":[{"label":"A","text":"网络化"},{"label":"B","text":"精确化"},{"label":"C","text":"智能化"},{"label":"D","text":"快速化"}],"answer":"D","type":"single","kind":"single","source_number":"79","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-6042f423b2aa","explanation":"本题考查「第五章·信息化装备」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“快速化”。"},{"chapter":"第五章","stem":"以下哪项不是信息化作战平台的优势？","options":[{"label":"A","text":"科技含量高"},{"label":"B","text":"作用机理和设计观念有重大突破"},{"label":"C","text":"建立时间短"},{"label":"D","text":"使用观念上,由以平台为中心转向以网络为中心"}],"answer":"C","type":"single","kind":"single","source_number":"80","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-321359c2c8bc","explanation":"本题考查「第五章·信息化装备」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“建立时间短”。"},{"chapter":"第五章","stem":"关于航空母舰的描述，正确的是哪项？","options":[{"label":"A","text":"信息化作战平台只能在航空母舰上采用"},{"label":"B","text":"航空母舰可以单独行动"},{"label":"C","text":"目前还没有使用核反应为动力的航空母舰"},{"label":"D","text":"航空母舰必须由各种舰艇和飞机共同组成航母战斗群才能发挥作用"}],"answer":"D","type":"single","kind":"single","source_number":"81","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-908aa3f9eb81","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“航空母舰必须由各种舰艇和飞机共同组成航母战斗群才能发挥作用”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"指挥信息系统(C４ISR 系统),以什么为核心？","options":[{"label":"A","text":"计算机网络"},{"label":"B","text":"指挥系统"},{"label":"C","text":"情报系统"},{"label":"D","text":"通信系统"}],"answer":"A","type":"single","kind":"single","source_number":"82","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-60df7a0c4d99","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“计算机网络”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"以下关于核武器的描述，哪项是正确的？","options":[{"label":"A","text":"核武器只能通过原子核裂变释放能量"},{"label":"B","text":"核武器释放的能量以TNT当量表示"},{"label":"C","text":"氢弹是裂变弹"},{"label":"D","text":"核武器威力巨大，都在千吨TNT当量以上"}],"answer":"B","type":"single","kind":"single","source_number":"83","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-664cbc8c2388","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“核武器释放的能量以TNT当量表示”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"以下哪项不是生物武器作战应用的特点？","options":[{"label":"A","text":"杀伤面广"},{"label":"B","text":"难于防护"},{"label":"C","text":"容易控制"},{"label":"D","text":"造价低廉"}],"answer":"C","type":"single","kind":"single","source_number":"84","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-a53e0038609f","explanation":"本题考查「第五章·信息化装备」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“容易控制”。"},{"chapter":"第五章","stem":"以下哪些不属于信息化装备？","options":[{"label":"A","text":"精确制导武器"},{"label":"B","text":"综合电子信息系统"},{"label":"C","text":"加装信息系统的舰船"},{"label":"D","text":"战斗机"}],"answer":"D","type":"single","kind":"single","source_number":"85","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-7052d5f74467","explanation":"本题考查「第五章·信息化装备」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“战斗机”。"},{"chapter":"第五章","stem":"信息化战争的作战方式越来越向什么方向发展？","options":[{"label":"A","text":"“非接触”"},{"label":"B","text":"“近距离作战”"},{"label":"C","text":"“饱和式打击”"},{"label":"D","text":"“持久战”"}],"answer":"A","type":"single","kind":"single","source_number":"86","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-2f71a416cc49","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应““非接触””，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"C4ISR中的“S”代表的意思是什么？","options":[{"label":"A","text":"控制"},{"label":"B","text":"通信"},{"label":"C","text":"监视"},{"label":"D","text":"侦察"}],"answer":"C","type":"single","kind":"single","source_number":"87","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-68ab9c38007f","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“监视”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"C4ISR中的“R”代表的意思是什么？","options":[{"label":"A","text":"情报"},{"label":"B","text":"侦察"},{"label":"C","text":"指挥"},{"label":"D","text":"控制"}],"answer":"B","type":"single","kind":"single","source_number":"88","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-e1923e3336d3","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“侦察”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"以下哪项是“北斗三号”系统不能提供的服务。","options":[{"label":"A","text":"定位"},{"label":"B","text":"测速"},{"label":"C","text":"传递文字信息"},{"label":"D","text":"传递图片信息"}],"answer":"D","type":"single","kind":"single","source_number":"89","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-7c1e1be89752","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“传递图片信息”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"北斗卫星系统相对于GPS系统的优势是什么？","options":[{"label":"A","text":"双向通信"},{"label":"B","text":"精确定位"},{"label":"C","text":"传递图片信息"},{"label":"D","text":"精确授时"}],"answer":"A","type":"single","kind":"single","source_number":"90","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-5d3066d87a31","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“双向通信”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"以下属于“软杀伤”信息化装备的是哪项？","options":[{"label":"A","text":"网络战武器"},{"label":"B","text":"核武器"},{"label":"C","text":"生化武器"},{"label":"D","text":"巡航导弹"}],"answer":"A","type":"single","kind":"single","source_number":"91","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-62b702d81cf4","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“网络战武器”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"以下哪种型号的导弹是中国的？","options":[{"label":"A","text":"和平卫士"},{"label":"B","text":"白杨"},{"label":"C","text":"巨浪-2"},{"label":"D","text":"三叉戟"}],"answer":"C","type":"single","kind":"single","source_number":"92","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-5a55b0e7c500","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“巨浪-2”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"目前在战场上对付坦克的最有效的手段是什么？","options":[{"label":"A","text":"地对地导弹"},{"label":"B","text":"核导弹"},{"label":"C","text":"飞机轰炸"},{"label":"D","text":"反坦克导弹"}],"answer":"D","type":"single","kind":"single","source_number":"93","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-88850c9e7e23","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“反坦克导弹”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"哪种武器具有便于突然袭击,难于发现和防护,不易鉴定,而且易与自然暴发混淆的特点？","options":[{"label":"A","text":"核武器"},{"label":"B","text":"超视距武器"},{"label":"C","text":"生物武器"},{"label":"D","text":"化学武器"}],"answer":"C","type":"single","kind":"single","source_number":"94","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-9adbd546ffe3","explanation":"本题考查「第五章·信息化装备」。题干的关键信息对应“生物武器”，其他选项不符合题干限定。"},{"chapter":"第五章","stem":"以下哪种武器不属于动能武器？","options":[{"label":"A","text":"动能拦截弹"},{"label":"B","text":"洲际导弹"},{"label":"C","text":"电磁炮"},{"label":"D","text":"群射火箭"}],"answer":"B","type":"single","kind":"single","source_number":"95","source_category":"肖占中-20251208/第五章/单选题","difficulty":"普通","id":"m-f9a44a3eb7ca","explanation":"本题考查「第五章·信息化装备」。本题为逆向选择题，要求选出不符合题意的一项；正确选项是“洲际导弹”。"},{"chapter":"第一章","stem":"目前,世界各国的国防大致可分为哪几种？","options":[{"label":"A","text":"扩张型"},{"label":"B","text":"自卫型"},{"label":"C","text":"联盟型"},{"label":"D","text":"中立型"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"1","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-e48a1d598616","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：扩张型；自卫型；联盟型；中立型。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"国防的目的包括哪些？","options":[{"label":"A","text":"捍卫国家的主权和统一"},{"label":"B","text":"保卫国家的金融安全"},{"label":"C","text":"保卫国家的领土完整和安全"},{"label":"D","text":"保障国家的军事安全和政治安全"}],"answer":"AC","type":"multi","kind":"multi","source_number":"2","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-5cb0596a8033","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：捍卫国家的主权和统一；保卫国家的领土完整和安全。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"公民履行兵役义务的形式主要有哪几种？","options":[{"label":"A","text":"服现役"},{"label":"B","text":"为军事机构义务服务"},{"label":"C","text":"服预备役"},{"label":"D","text":"学生参加军事训练"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"3","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-2a23979f059f","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：服现役；服预备役；学生参加军事训练。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"服预备役有哪些形式？","options":[{"label":"A","text":"学生参加军事训练"},{"label":"B","text":"登记服预备役"},{"label":"C","text":"参加民兵组织"},{"label":"D","text":"编入预备役部队"}],"answer":"BCD","type":"multi","kind":"multi","source_number":"4","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-5855a8a43a6d","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：登记服预备役；参加民兵组织；编入预备役部队。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"国防设施分为哪几类？","options":[{"label":"A","text":"需要划定军事禁区予以保护的国防设施"},{"label":"B","text":"需要划定军事管理区予以保护的国防设施"},{"label":"C","text":"不便于划定保护区域,但同样需要采取有效措施加以保护的国防设施"},{"label":"D","text":"国家各级机关所需要使用的设施"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"5","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-c91d75abdc01","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：需要划定军事禁区予以保护的国防设施；需要划定军事管理区予以保护的国防设施；不便于划定保护区域,但同样需要采取有效措施加以保护的国防设施。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"公民在协助国防活动方面的义务主要有哪几种？","options":[{"label":"A","text":"支持国防建设"},{"label":"B","text":"为武装力量的军事训练、战备勤务、防卫作战等活动提供便利条件或者其他协助"},{"label":"C","text":"对国防建设提出建议"},{"label":"D","text":"支前参战的义务"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"6","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-6b158197e218","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：支持国防建设；为武装力量的军事训练、战备勤务、防卫作战等活动提供便利条件或者其他协助；支前参战的义务。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"中华人民共和国的武装力量组成部分包括哪些？","options":[{"label":"A","text":"解放军现役部队"},{"label":"B","text":"解放军预备役部队"},{"label":"C","text":"警察部队"},{"label":"D","text":"民兵"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"7","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-8509c750357f","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：解放军现役部队；解放军预备役部队；警察部队；民兵。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"公民的国防权利包括哪些？","options":[{"label":"A","text":"对国防建设提出建议"},{"label":"B","text":"要求国家军事机构保护"},{"label":"C","text":"制止、检举危害国防行为"},{"label":"D","text":"因国防活动造成的经济损失得到补偿"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"8","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-9bff5fdff46d","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：对国防建设提出建议；制止、检举危害国防行为；因国防活动造成的经济损失得到补偿。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"国防义务与国防权利的一致性主要表现在哪些方面？","options":[{"label":"A","text":"对立性"},{"label":"B","text":"对等性"},{"label":"C","text":"平等性"},{"label":"D","text":"同一性"}],"answer":"BCD","type":"multi","kind":"multi","source_number":"9","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-dc9a154796a6","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：对等性；平等性；同一性。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"关于中国人民解放军预备役部队的描述，正确的是哪些？","options":[{"label":"A","text":"预备役部队组建于1985年"},{"label":"B","text":"以现役军人为骨干"},{"label":"C","text":"以预备役军官、士兵为基础"},{"label":"D","text":"平时隶属于省军区"}],"answer":"BC","type":"multi","kind":"multi","source_number":"10","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-2c7caa1accca","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：以现役军人为骨干；以预备役军官、士兵为基础。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"以下属于《兵役法》所规定的内容的是哪些？","options":[{"label":"A","text":"兵役制度的性质"},{"label":"B","text":"兵员的平实征集"},{"label":"C","text":"战时兵员动员"},{"label":"D","text":"高校学生军事训练"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"11","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-8728b9be6172","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：兵役制度的性质；兵员的平实征集；战时兵员动员；高校学生军事训练。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"以下关于我国现行的《国防教育法》的描述，正确的是哪些？","options":[{"label":"A","text":"是2001年通过的"},{"label":"B","text":"第九届全国人大常委会第21次会议上通过的"},{"label":"C","text":"是第一部国防教育法"},{"label":"D","text":"是2000年通过的"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"12","source_category":"肖占中-20251208/第一章/多选题","difficulty":"普通","id":"m-6560c0166ca1","explanation":"本题考查「第一章·中国国防」。本题为多选题，正确选项为：是2001年通过的；第九届全国人大常委会第21次会议上通过的；是第一部国防教育法。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下哪些选项属于传统安全范畴？","options":[{"label":"A","text":"政治安全"},{"label":"B","text":"国土安全"},{"label":"C","text":"军事安全"},{"label":"D","text":"生态安全"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"13","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-28db3539e102","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：政治安全；国土安全；军事安全。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下哪些选项属于非传统安全范畴？","options":[{"label":"A","text":"科技安全"},{"label":"B","text":"文化安全"},{"label":"C","text":"军事安全"},{"label":"D","text":"生态安全"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"14","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-8b42475e1f66","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：科技安全；文化安全；生态安全。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"一个国家的存在必须具备哪些要素？","options":[{"label":"A","text":"领土"},{"label":"B","text":"居民"},{"label":"C","text":"政权组织"},{"label":"D","text":"主权"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"15","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-8925c0813775","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：领土；居民；政权组织；主权。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"构成国家的基本要素是什么？","options":[{"label":"A","text":"领土"},{"label":"B","text":"人口"},{"label":"C","text":"政权"},{"label":"D","text":"主权"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"16","source_category":"肖占中-20251208/第二章/多选题","difficulty":"","id":"m-8a0d79e309bf","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：领土；人口；政权；主权。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下关于“以人民安全为根本宗旨”的描述，哪些是正确的？","options":[{"label":"A","text":"国家安全工作一切为了人民、一切依靠人民"},{"label":"B","text":"在国家安全体系中处于基础地位"},{"label":"C","text":"是唯物史观的具体体现"},{"label":"D","text":"中国梦必须紧紧依靠政府来实现，不断为人民造福"}],"answer":"AC","type":"multi","kind":"multi","source_number":"17","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-6515b57c4665","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：国家安全工作一切为了人民、一切依靠人民；是唯物史观的具体体现。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下关于国家利益的描述，哪些是正确的？","options":[{"label":"A","text":"维护国家利益是贯穿总体国家安全观的鲜明主线"},{"label":"B","text":"国家利益是国家安全行为的逻辑起点"},{"label":"C","text":"国家利益是国家安全行为的根本动力"},{"label":"D","text":"国家利益是总体国家安全观的根本宗旨"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"18","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-bf327a278af6","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：维护国家利益是贯穿总体国家安全观的鲜明主线；国家利益是国家安全行为的逻辑起点；国家利益是国家安全行为的根本动力。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"从理论上,可将国家利益划分为哪几个层次？","options":[{"label":"A","text":"核心利益"},{"label":"B","text":"边缘利益"},{"label":"C","text":"重大利益"},{"label":"D","text":"一般利益"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"19","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-d1af74f91973","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：核心利益；重大利益；一般利益。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下哪些是与中国陆地接壤的邻国？","options":[{"label":"A","text":"阿富汗"},{"label":"B","text":"印度"},{"label":"C","text":"韩国"},{"label":"D","text":"朝鲜"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"20","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-da67f793a23a","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：阿富汗；印度；朝鲜。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下哪些是与中国隔海相望的邻国？","options":[{"label":"A","text":"澳大利亚"},{"label":"B","text":"日本"},{"label":"C","text":"菲律宾"},{"label":"D","text":"马来西亚"}],"answer":"BCD","type":"multi","kind":"multi","source_number":"21","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-8865fda5f882","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：日本；菲律宾；马来西亚。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"中国国家安全面临的全球地缘环境都有哪些？","options":[{"label":"A","text":"非传统安全威胁上升"},{"label":"B","text":"国内政治国际化, 国际政治国内化, 民族主义强化, 宗教政治化, 成为新的趋势"},{"label":"C","text":"未来冲突大部分仍将发生在发展中国家"},{"label":"D","text":"冷战残余和传统安全威胁仍然存在"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"22","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-e21d0c43c97f","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：非传统安全威胁上升；国内政治国际化, 国际政治国内化, 民族主义强化, 宗教政治化, 成为新的趋势；未来冲突大部分仍将发生在发展中国家；冷战残余和传统安全威胁仍然存在。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"中国国家安全面临的东亚地缘环境有哪些特点？","options":[{"label":"A","text":"地缘经济与地缘政治具有同等重要性"},{"label":"B","text":"各邻国的发展情况参差不齐"},{"label":"C","text":"区域化与国家推动的区域主义合作相互促进"},{"label":"D","text":"各国国家利益与区域利益趋同性的发展"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"23","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-015ea4993029","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：地缘经济与地缘政治具有同等重要性；区域化与国家推动的区域主义合作相互促进；各国国家利益与区域利益趋同性的发展。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下哪些国家属于第二次世界大战中的反法西斯联盟?","options":[{"label":"A","text":"美国"},{"label":"B","text":"苏联"},{"label":"C","text":"意大利"},{"label":"D","text":"英国"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"24","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-dd2d16d34a98","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：美国；苏联；英国。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"当前国际战略形势的特点都有哪些？","options":[{"label":"A","text":"美国是唯一的超级大国"},{"label":"B","text":"欧盟、日本和俄罗斯的发展"},{"label":"C","text":"发展中国家的崛起"},{"label":"D","text":"多极格局曲折发展"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"25","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-1b2d3bd45c45","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：美国是唯一的超级大国；欧盟、日本和俄罗斯的发展；发展中国家的崛起；多极格局曲折发展。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下国家哪些属于发展中国家？","options":[{"label":"A","text":"印度"},{"label":"B","text":"巴西"},{"label":"C","text":"爱尔兰"},{"label":"D","text":"西班牙"}],"answer":"AB","type":"multi","kind":"multi","source_number":"26","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-3e891b2514bc","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：印度；巴西。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"美国在当今世界全球力量对比中可谓首屈一指，但它仍然难以为所欲为的原因有哪些？","options":[{"label":"A","text":"美国的武装力量已经严重下滑"},{"label":"B","text":"地缘政治方面受到很大限制"},{"label":"C","text":"霸权活动不断受到其他大国和广大发展中国家的制约"},{"label":"D","text":"在一些地区存在着美国需要着重对付的力量,从而使美国对全球的控制能力受到限制。"}],"answer":"BCD","type":"multi","kind":"multi","source_number":"27","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-114baaf42b2a","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：地缘政治方面受到很大限制；霸权活动不断受到其他大国和广大发展中国家的制约；在一些地区存在着美国需要着重对付的力量,从而使美国对全球的控制能力受到限制。。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"以下哪些选项是“9·11”事件之后美国的安全战略？","options":[{"label":"A","text":"确立“超级大国”的战略目标"},{"label":"B","text":"判定主要安全威胁和确立首要任务"},{"label":"C","text":"“先发制人”打击恐怖主义和某些“无赖国家”"},{"label":"D","text":"可以几乎同时打赢两场同时发生的大规模地区战争"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"28","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-66200f101c91","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：确立“超级大国”的战略目标；判定主要安全威胁和确立首要任务；“先发制人”打击恐怖主义和某些“无赖国家”。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"美国政府于2002年7月公布史无前例的《国土安全战略报告》,明确提出哪几项任务？","options":[{"label":"A","text":"增强国家对付恐怖"},{"label":"B","text":"防止美国境内的恐怖主义袭击"},{"label":"C","text":"完全杜绝全球范围内发生局部战争"},{"label":"D","text":"尽量控制恐怖袭击造成的损失,同时增强恢复能力"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"29","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-8385b3e9c192","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：增强国家对付恐怖；防止美国境内的恐怖主义袭击；尽量控制恐怖袭击造成的损失,同时增强恢复能力。需全部选对，少选、错选均不得分。"},{"chapter":"第二章","stem":"特朗普政府提出的“印太战略”的内涵要义有哪些？","options":[{"label":"A","text":"国家利益高于意识形态"},{"label":"B","text":"全球稳定高于局部动荡"},{"label":"C","text":"经济利益高于战略利益"},{"label":"D","text":"中美竞争高于中美合作"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"30","source_category":"肖占中-20251208/第二章/多选题","difficulty":"普通","id":"m-71d76ccf4f16","explanation":"本题考查「第二章·国家安全」。本题为多选题，正确选项为：国家利益高于意识形态；经济利益高于战略利益；中美竞争高于中美合作。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"以下关于军事思想概念的描述，哪些是正确的？","options":[{"label":"A","text":"军事思想是军事科学体系的组成部分"},{"label":"B","text":"军事思想是是关于战争、军队和国防的基本问题的理性认识"},{"label":"C","text":"军事思想研究的全部内容就是战争"},{"label":"D","text":"军事思想是人们长期从事军事实践的经验和理论概括"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"31","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-ad4bd7c27379","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：军事思想是军事科学体系的组成部分；军事思想是是关于战争、军队和国防的基本问题的理性认识；军事思想是人们长期从事军事实践的经验和理论概括。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"军事思想研究的内容大体可分为哪几个层次的问题。","options":[{"label":"A","text":"军事哲学层次上的问题"},{"label":"B","text":"军事训练层次的问题"},{"label":"C","text":"军事实践基本指导原则层次上的问题"},{"label":"D","text":"军事教学层次的问题"}],"answer":"AC","type":"multi","kind":"multi","source_number":"32","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-13097f587b1b","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：军事哲学层次上的问题；军事实践基本指导原则层次上的问题。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"按时代区分，军事思想可以分为哪几类？","options":[{"label":"A","text":"古代军事思想"},{"label":"B","text":"先秦军事思想"},{"label":"C","text":"近代军事思想"},{"label":"D","text":"现代军事思想"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"33","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-49f335665b25","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：古代军事思想；近代军事思想；现代军事思想。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"按阶级性质区分，军事思想可以分为哪几类？","options":[{"label":"A","text":"奴隶主阶级军事思想"},{"label":"B","text":"封建地主阶级军事思想"},{"label":"C","text":"资产阶级军事思想"},{"label":"D","text":"无产阶级军事思想"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"34","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-60f72167d3b9","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：奴隶主阶级军事思想；封建地主阶级军事思想；资产阶级军事思想；无产阶级军事思想。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"军事思想的作用都有哪些？","options":[{"label":"A","text":"军事实践的指南"},{"label":"B","text":"研究各军事学科的理论基础"},{"label":"C","text":"军队和国防现代化建设的根本指针"},{"label":"D","text":"决定战争胜负的根本因素"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"35","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-3bbd393d377f","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：军事实践的指南；研究各军事学科的理论基础；军队和国防现代化建设的根本指针。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"外国古代的军事思想主要体现在哪些方面？","options":[{"label":"A","text":"防守至上"},{"label":"B","text":"陆、海并重"},{"label":"C","text":"进攻至上"},{"label":"D","text":"以力制胜"}],"answer":"BCD","type":"multi","kind":"multi","source_number":"36","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-fe02f9a69c46","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：陆、海并重；进攻至上；以力制胜。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"西方现代军事思想可以分为哪几个时期？","options":[{"label":"A","text":"冷战时期"},{"label":"B","text":"冷战后时期"},{"label":"C","text":"第一次世界大战时期"},{"label":"D","text":"第二次世界大战时期"}],"answer":"AB","type":"multi","kind":"multi","source_number":"37","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-bfd6f7fb984c","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：冷战时期；冷战后时期。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"要在军事上打垮敌人,可以从哪几个方面着手？","options":[{"label":"A","text":"消灭敌人的军队"},{"label":"B","text":"占领敌人的国土"},{"label":"C","text":"摧毁敌人的军事设施"},{"label":"D","text":"征服敌人的意志"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"38","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-18f82355903c","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：消灭敌人的军队；占领敌人的国土；征服敌人的意志。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"以下哪些选项是我国古代的治军思想？","options":[{"label":"A","text":"国以军为辅，军以民为本"},{"label":"B","text":"定制,军之要；备具，胜之源"},{"label":"C","text":"兵不在众，以治为胜"},{"label":"D","text":"军之强弱，系于将帅"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"39","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-3a47593f0247","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：国以军为辅，军以民为本；定制,军之要；备具，胜之源；兵不在众，以治为胜；军之强弱，系于将帅。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"以下关于古代军事作战指导原则的描述，哪些是正确的？","options":[{"label":"A","text":"孙武在《孙子兵法·虚实》中提出在作战时要“我专而敌分”“以众击寡”"},{"label":"B","text":"奇正相生相变是我国古代战术思想中的重要组成部分"},{"label":"C","text":"唐代的李世民最早提出“兵者，诡道”“兵以诈立”等作战指导原则"},{"label":"D","text":"采取示形诱敌,诡诈之术制胜敌人,是自古以来兵家采用的重要战术之一"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"40","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-ddaf10b529ba","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：孙武在《孙子兵法·虚实》中提出在作战时要“我专而敌分”“以众击寡”；奇正相生相变是我国古代战术思想中的重要组成部分；采取示形诱敌,诡诈之术制胜敌人,是自古以来兵家采用的重要战术之一。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"孙子站在新兴地主阶级立场上,用中国古代朴素的唯物论思想和原始的辩证法思想观察战争,形成了独特的战争观。主要包括哪几点？","options":[{"label":"A","text":"胜战"},{"label":"B","text":"重战"},{"label":"C","text":"慎战"},{"label":"D","text":"备战"}],"answer":"BCD","type":"multi","kind":"multi","source_number":"41","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-b918f476207d","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：重战；慎战；备战。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"《孙子兵法》中的“充分准备,未战先胜。”的战略思想主要有哪些方面的准备？","options":[{"label":"A","text":"思想上的准备"},{"label":"B","text":"人员上的准备"},{"label":"C","text":"物质上的准备"},{"label":"D","text":"搞好临战状态的作战准备"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"42","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-45cc2c0895fe","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：思想上的准备；物质上的准备；搞好临战状态的作战准备。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"下列关于毛泽东军事思想的历史地位的表述中，哪些是正确的？","options":[{"label":"A","text":"把中国军事思想发展到一个全新的阶段"},{"label":"B","text":"在新的历史条件下很难再坚持和继续发展"},{"label":"C","text":"是中国革命战争胜利和国防现代化建设的理论指南"},{"label":"D","text":"在世界上影响和传播广泛，尤其在第三世界国家中"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"43","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-9eaacc1ef3fe","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：把中国军事思想发展到一个全新的阶段；是中国革命战争胜利和国防现代化建设的理论指南；在世界上影响和传播广泛，尤其在第三世界国家中。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"邓小平新时期军队建设思想的基本内容主要有哪些？","options":[{"label":"A","text":"关于国防和军队建设总目标的论述"},{"label":"B","text":"战争与和平理论的发展"},{"label":"C","text":"军事战略的调整与发展"},{"label":"D","text":"确保打赢信息化条件下局部战争思想"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"44","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-f6bcca4a2ea6","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：关于国防和军队建设总目标的论述；战争与和平理论的发展；军事战略的调整与发展。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"江泽民国防和军队建设思想的主要内容有哪些？","options":[{"label":"A","text":"新的历史条件下建设什么样的军队，怎样建设军队"},{"label":"B","text":"怎样国家社会主义建设的伟大胜利"},{"label":"C","text":"未来打什么样的仗，怎样打仗的问题"},{"label":"D","text":"围绕“打得赢，不变质”创新和发展我党我军的军事指导理论"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"45","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-dc65fe7a9f38","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：新的历史条件下建设什么样的军队，怎样建设军队；未来打什么样的仗，怎样打仗的问题；围绕“打得赢，不变质”创新和发展我党我军的军事指导理论。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"下列对江泽民国防和军队建设思想的指导意义的理解，哪些是正确的？","options":[{"label":"A","text":"是“三个代表”重要思想在军事领域的集中体现"},{"label":"B","text":"丰富和深化了马克思主义军事理论"},{"label":"C","text":"是新世纪国防和军队建设的理论指南"},{"label":"D","text":"明确了新世纪新阶段我国军队的历史使命"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"46","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-0eb9cad59fcd","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：是“三个代表”重要思想在军事领域的集中体现；丰富和深化了马克思主义军事理论；是新世纪国防和军队建设的理论指南。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"胡锦涛关于国防和军队建设重要论述的主要内容有哪些？","options":[{"label":"A","text":"坚持把科学发展观作为加强国防和军队建设的重要指导方针"},{"label":"B","text":"关于新世纪新阶段军队的历史使命"},{"label":"C","text":"现代条件下的人民战争思想"},{"label":"D","text":"促进国防建设与经济建设协调发展"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"47","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-b1ec66168cc4","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：坚持把科学发展观作为加强国防和军队建设的重要指导方针；关于新世纪新阶段军队的历史使命；促进国防建设与经济建设协调发展。需全部选对，少选、错选均不得分。"},{"chapter":"第三章","stem":"人民战争思想的基本原理有哪几个方面的内容？","options":[{"label":"A","text":"革命战争是群众的战争"},{"label":"B","text":"战争伟力之最深厚的根源存在于民众之中"},{"label":"C","text":"兵民是胜利之本"},{"label":"D","text":"人是战争胜负的决定因素,武器是重要因素"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"48","source_category":"肖占中-20251208/第三章/多选题","difficulty":"普通","id":"m-fc6f3655ef90","explanation":"本题考查「第三章·军事思想」。本题为多选题，正确选项为：革命战争是群众的战争；战争伟力之最深厚的根源存在于民众之中；兵民是胜利之本；人是战争胜负的决定因素,武器是重要因素。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"人类战争的形态已经经历了哪些时代？","options":[{"label":"A","text":"冷兵器战争"},{"label":"B","text":"热兵器战争"},{"label":"C","text":"机械化战争"},{"label":"D","text":"自动化战争"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"49","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-b12c71291eee","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：冷兵器战争；热兵器战争；机械化战争。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"在冷兵器时代,取得战争胜利的基本条件都有哪些？","options":[{"label":"A","text":"军队数量多"},{"label":"B","text":"武器质量精良"},{"label":"C","text":"纪律严明"},{"label":"D","text":"士兵的身体素质好"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"50","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-38dcc6beba14","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：军队数量多；纪律严明；士兵的身体素质好。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"当今人类社会生存和发展的三大基础分别是什么？","options":[{"label":"A","text":"物质"},{"label":"B","text":"能量"},{"label":"C","text":"经济"},{"label":"D","text":"信息"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"51","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-435003b90c7f","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：物质；能量；信息。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"在目前这场新军事革命中，大国围绕哪些领域的竞争态势尤其值得关注？","options":[{"label":"A","text":"重新重视发展核力量, 并加速推进核力量的现代化"},{"label":"B","text":"加紧研发新型反导系统, 试图抵消对手的战略进攻能力"},{"label":"C","text":"争相研发高超音速武器, 以求打破战略平衡"},{"label":"D","text":"不断巩固网络战能力, 积极实践网络战理念"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"52","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-8dfceace1b24","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：重新重视发展核力量, 并加速推进核力量的现代化；加紧研发新型反导系统, 试图抵消对手的战略进攻能力；争相研发高超音速武器, 以求打破战略平衡；不断巩固网络战能力, 积极实践网络战理念。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"以下哪些选项是机械化战争的基本内涵？","options":[{"label":"A","text":"以大规模兵力突击和火力战为主要作战方式"},{"label":"B","text":"以纪律严明为战争胜利的基础"},{"label":"C","text":"以消灭对方有生力量为主要目标"},{"label":"D","text":"以相应作战理论作为指导"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"53","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-9363872cc52d","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：以大规模兵力突击和火力战为主要作战方式；以消灭对方有生力量为主要目标；以相应作战理论作为指导。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"以下哪些战役是机械化战争时代的代表性战例？","options":[{"label":"A","text":"索姆河战役"},{"label":"B","text":"滑铁卢战役"},{"label":"C","text":"库尔斯克战役"},{"label":"D","text":"葛底斯堡战役"}],"answer":"AC","type":"multi","kind":"multi","source_number":"54","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-c335ef81d179","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：索姆河战役；库尔斯克战役。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"与机械化战争相比,信息化战争具有哪些显著特征？","options":[{"label":"A","text":"作战装备智能化"},{"label":"B","text":"作战人员规模化"},{"label":"C","text":"指挥系统自动化"},{"label":"D","text":"战样式信息化"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"55","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-07167660e47c","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：作战装备智能化；指挥系统自动化；战样式信息化。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"战争形态是由以下哪些内容决定的？","options":[{"label":"A","text":"战争形势"},{"label":"B","text":"军事力量状态"},{"label":"C","text":"使用主导兵器"},{"label":"D","text":"战斗人员构成"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"56","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-40d8745eaf06","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：战争形势；军事力量状态；使用主导兵器。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"信息战具有根本特点是什么？","options":[{"label":"A","text":"破坏敌方武器装备"},{"label":"B","text":"破坏敌信息系统"},{"label":"C","text":"杀伤敌方武装人员"},{"label":"D","text":"影响人的心理"}],"answer":"BD","type":"multi","kind":"multi","source_number":"57","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-0a54cde5fc1f","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：破坏敌信息系统；影响人的心理。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"以下哪些选项是信息作战的基本特征？","options":[{"label":"A","text":"先导性"},{"label":"B","text":"精确性"},{"label":"C","text":"高效性"},{"label":"D","text":"智能性"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"58","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-8f214b69e8ac","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：先导性；精确性；高效性；智能性。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"信息战的全程性表现在哪些方面？","options":[{"label":"A","text":"联合作战及其他作战行动对信息支援有很大的全程依赖性"},{"label":"B","text":"武器系统信息化决定了信息作战的全程性"},{"label":"C","text":"战场信息系统的重要性决定了信息作战的全程性"},{"label":"D","text":"作战人员之间的信息传递需要在战争中得到全程保障"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"59","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-1163a9aadb0c","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：联合作战及其他作战行动对信息支援有很大的全程依赖性；武器系统信息化决定了信息作战的全程性；战场信息系统的重要性决定了信息作战的全程性。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"信息基础设施主要包括哪些？","options":[{"label":"A","text":"地方信息基础设施"},{"label":"B","text":"全球信息基础设施"},{"label":"C","text":"国家信息基础设施"},{"label":"D","text":"信息防御基础设施"}],"answer":"BCD","type":"multi","kind":"multi","source_number":"60","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-7a81918ad75d","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：全球信息基础设施；国家信息基础设施；信息防御基础设施。需全部选对，少选、错选均不得分。"},{"chapter":"第四章","stem":"以下哪些选项是信息作战必须遵循的原则？","options":[{"label":"A","text":"机动造势原则"},{"label":"B","text":"分散防护原则"},{"label":"C","text":"一体对抗原则"},{"label":"D","text":"精确打击原则"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"61","source_category":"肖占中-20251208/第四章/多选题","difficulty":"普通","id":"m-9cbf2436184f","explanation":"本题考查「第四章·现代战争」。本题为多选题，正确选项为：机动造势原则；一体对抗原则；精确打击原则。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"信息化装备的发展趋势都有哪些？","options":[{"label":"A","text":"研制重点向新空间、新领域发展"},{"label":"B","text":"系统结构向模块化、标准化发展"},{"label":"C","text":"作战性能向远程化、精确化发展"},{"label":"D","text":"指挥系统向一体化、智能化发展"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"62","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-f845e0608e14","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：研制重点向新空间、新领域发展；系统结构向模块化、标准化发展；作战性能向远程化、精确化发展；指挥系统向一体化、智能化发展。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"根据信息化平台运用地点的不同，信息化作战平台主要包括哪些？","options":[{"label":"A","text":"空中信息化作战平台"},{"label":"B","text":"海上（水下）信息化作战平台"},{"label":"C","text":"陆上信息化作战平台"},{"label":"D","text":"综合信息化作战平台"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"63","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-5b57514a0a8d","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：空中信息化作战平台；海上（水下）信息化作战平台；陆上信息化作战平台。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"预警探测系统按其部署的位置分为哪几种？","options":[{"label":"A","text":"陆基预警探测系统"},{"label":"B","text":"海基预警探测系统"},{"label":"C","text":"空基预警探测系统"},{"label":"D","text":"天基预警探测系统"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"64","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-9e94cd7fd36c","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：陆基预警探测系统；海基预警探测系统；空基预警探测系统；天基预警探测系统。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"目前使用的技术比较成熟的卫星导航定位系统有哪些？","options":[{"label":"A","text":"美国的GPS系统"},{"label":"B","text":"俄罗斯的GLONASS系统"},{"label":"C","text":"意大利的“伽利略”系统"},{"label":"D","text":"中国的“北斗”系统"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"65","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-fe7b621cdf4a","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：美国的GPS系统；俄罗斯的GLONASS系统；中国的“北斗”系统。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"核武器的杀伤因素包括哪些？","options":[{"label":"A","text":"光辐射"},{"label":"B","text":"冲击波"},{"label":"C","text":"早期核辐射"},{"label":"D","text":"核电磁脉冲"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"66","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-8c1662ec603b","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：光辐射；冲击波；早期核辐射；核电磁脉冲。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"影响核武器杀伤作用的主要因素包括哪些？","options":[{"label":"A","text":"核武器的当量"},{"label":"B","text":"核武器的爆炸方式"},{"label":"C","text":"人口密度和防护情况"},{"label":"D","text":"核武器的投送方式"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"67","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-a0402ff03088","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：核武器的当量；核武器的爆炸方式；人口密度和防护情况。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"化学毒剂如按杀伤作用持久性分类，可分为哪几种？","options":[{"label":"A","text":"暂时性毒剂"},{"label":"B","text":"持久性毒剂"},{"label":"C","text":"半持久性毒剂"},{"label":"D","text":"杀伤性毒剂"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"68","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-401259386021","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：暂时性毒剂；持久性毒剂；半持久性毒剂。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"化学武器的特点都有哪些？","options":[{"label":"A","text":"施放方式多"},{"label":"B","text":"持续时间长"},{"label":"C","text":"毒性作用强"},{"label":"D","text":"穿透能力强"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"69","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-29076824b41f","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：施放方式多；持续时间长；毒性作用强；穿透能力强。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"生物战剂的施放方式包括哪些？","options":[{"label":"A","text":"喷粉型气溶胶"},{"label":"B","text":"爆炸型气溶胶"},{"label":"C","text":"喷雾型气溶胶"},{"label":"D","text":"散布带有生物战剂的媒介如昆虫"}],"answer":"ABCD","type":"multi","kind":"multi","source_number":"70","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-ede8e1937c5f","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：喷粉型气溶胶；爆炸型气溶胶；喷雾型气溶胶；散布带有生物战剂的媒介如昆虫。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"当前典型的新概念武器主要包括哪些？","options":[{"label":"A","text":"定向能武器"},{"label":"B","text":"计算机网络攻防武器"},{"label":"C","text":"动能武器"},{"label":"D","text":"各种导弹"}],"answer":"ABC","type":"multi","kind":"multi","source_number":"71","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-edab7912743a","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：定向能武器；计算机网络攻防武器；动能武器。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"定向能武器包括哪些？","options":[{"label":"A","text":"粒子束武器"},{"label":"B","text":"计算机网络攻防武器"},{"label":"C","text":"激光武器"},{"label":"D","text":"高功率微波武器"}],"answer":"ACD","type":"multi","kind":"multi","source_number":"72","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-2a6d56528203","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：粒子束武器；激光武器；高功率微波武器。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"信息化装备突出哪些要素的融合？","options":[{"label":"A","text":"网络"},{"label":"B","text":"物质"},{"label":"C","text":"能量"},{"label":"D","text":"信息"}],"answer":"BCD","type":"multi","kind":"multi","source_number":"73","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-91bca6981602","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：物质；能量；信息。需全部选对，少选、错选均不得分。"},{"chapter":"第五章","stem":"信息化战争将向“三无”方向发展是指哪“三无”。","options":[{"label":"A","text":"无人"},{"label":"B","text":"无形"},{"label":"C","text":"无害"},{"label":"D","text":"无声"}],"answer":"ABD","type":"multi","kind":"multi","source_number":"74","source_category":"肖占中-20251208/第五章/多选题","difficulty":"普通","id":"m-3f98da9d2d16","explanation":"本题考查「第五章·信息化装备」。本题为多选题，正确选项为：无人；无形；无声。需全部选对，少选、错选均不得分。"},{"chapter":"第一章","stem":"任何一个国家都有国防。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"1","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-a09ceb4f6851","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"国防的主体是国防活动的实行者，通常为国家。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"2","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-f00ea0ba08f1","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"京杭大运河是我国古代兴建的伟大水利工程，但不是国防工程。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"3","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-da50ab77e6ea","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"1840年，八国联军对中国发动了战争，史称鸦片战争。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"4","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-15018026491d","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"中英《南京条约》的签订，标志着中国开始沦为半殖民地半封建社会。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"5","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-edcd1fd6f98e","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"1937年9月18日，日本发动了“九一八事变”。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"6","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-470b9ffbe52a","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"民族团结是国防强大的基础。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"7","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-e65e5378c22c","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"政治开明是国防巩固的根本。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"8","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-86f137002576","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"国家的统一和民族的团结是国防强大的关键。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"9","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-8b4110c5c99d","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"第九届全国人大审议通过了我国第一部《中华人民共和国国防教育法》。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"10","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-9bd8b9961dbb","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"《中华人民共和国国防教育法》自2000年4月28日起实施。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"11","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-0f03711a5d57","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"公民可以按照自己的喜好选择是否接受国防教育。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"12","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-d9489668a06f","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"国家是统治阶级有组织有系统的暴力机器。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"13","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-2f3752cd0f11","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"强调党在国防领导中的决定性地位和作用，这是我国国防领导体制的一个基本特征。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"14","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-a47cc443dae0","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"精干的常备军和强大的后备力量相结合，是建设现代化国防的坚实基础。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"15","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-dde0849bb8df","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"国防建设必须服从和服务于国家经济建设。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"16","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-d1bd984e8f6c","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"编入普通民兵组织的人员，年龄限制在18—25周岁之间。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"17","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-44ff486fcbf9","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"国家在高等学校进行军训过试点是从1985年开始的。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"18","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-11192e07d803","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"学生军训是普通高等学校本、专科学生的必修课，纳入学校的教学计划。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"19","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-5375633be04b","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第一章","stem":"国防的手段是国家为达到国防的目的而采取的一切方法和措施。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"20","source_category":"肖占中-20251208/第一章/判断题","difficulty":"普通","id":"m-372b0cf632eb","explanation":"本题考查「第一章·中国国防」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"经济安全是国家安全的根本保障。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"21","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-62714d9b2e6d","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"经济安全是国家安全的核心指向。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"22","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-409ea83a31f2","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"社会安全是国家安全的价值指向。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"23","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-0f60065cfef9","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"社会安全直接影响着人们的生活质量和生活水平,与国家安全互为因果。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"24","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-31dd353e0564","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"广义的核安全是指在核设施的设计、建造、运行和退役期间,为保护人员、社会和环境免受可能的放射性危害所采取的技术和组织上的措施的综合。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"25","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-2a6204619fad","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"中国仍然是一个发展中的大国,但马上就会进入社会主义中级阶段。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"26","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-75d0c49ecd45","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"国家发展不可能孤立于世界发展进程之外,国家安全也不可能没有国际安全作为依托。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"27","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-14f7bfe56fe6","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"中国国家安全不受地理位置的影响。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"28","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-0b8067385a8f","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"随着经济全球化和区域经济一体化趋势的发展,东亚各国国家利益与区域利益的共同性在增加。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"29","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-f07fa1ad1994","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"区域化是指某一区域内由国家实体市场力量影响下进行贸易和投资所推动的区域经济和社会一体化。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"30","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-718a6e53b26e","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"中国是东亚地区最大的国家，受到周围地缘环境的影响极小。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"31","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-4005b34fd2ce","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"历史上,一种形势维持一段时间以后,最后都要走向终结,或者直接衔接着另一种形势,或者孕育出另一个新形势。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"32","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-5c1d21ca5024","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"苏联是世界上第一个社会主义国家，诞生于第二次世界大战期间。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"33","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-3369760136ce","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"战后殖民主义体系的崩溃,欧洲、亚洲、拉丁美洲一些国家走上社会主义道路,形成以苏联为首的社会主义阵营。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"34","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-9ca32c2680a6","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"1991年年底苏联解体,两极格局彻底终结,美国成了世界上唯一超级大国。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"35","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-b57ed1ba5bb3","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"二战后历史演变的事实说明,美国在全球的实力地位和影响力已相对减弱,直线下滑。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"36","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-b5196c9d5af8","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"作为苏联主要继承者的俄罗斯,虽已失去超级军事大国的地位,但仍继承了苏联庞大的核武库。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"37","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-49de05057f01","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"今后三十年对发达国家、发展中大国和国家集团都有着前所未有的机遇。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"38","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-1fb2c1278299","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第二章","stem":"进入21世纪以来,国际关系一直呈现和平的态势。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"39","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-43af0c422749","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第二章","stem":"2017年12月18日，特朗普政府发布任期内首份《美国国家安全战略报告》,用“亚太”取代之前的“印太”，正式提出“亚太战略”。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"40","source_category":"肖占中-20251208/第二章/判断题","difficulty":"普通","id":"m-3faf84103361","explanation":"本题考查「第二章·国家安全」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"军事思想是关于战争和军事问题的高层次的系统的理性认识，是揭示战争的本质、战争的基本规律以及掌握战争的指导规律。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"41","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-e15eba4443e7","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"军事思想从细节上反映研究战争和军事问题的成果。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"42","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-02f92917b92c","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"军事思想能够揭示军事领域的特殊规律。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"43","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-2ae079573931","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"历史和经验都证明,在敌对双方的对抗竞争中,谁的军事思想落后,谁就会在军事斗争中处于被动地位,甚至招致严重的挫折或失败。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"44","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-2ebc1d5605b1","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"军事思想是一直发展的，古代的军事思想对现代军事和战争没有意义。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"45","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-66c322beecec","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"学习和了解外国军事思想,并对其加以甄别、借鉴和扬弃,取其精华,去其糟粕,对于发展和创新中国军事思想具有重要意义。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"46","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-2679fee7d27f","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"外国军事思想在中世纪取得了长足的进步。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"47","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-d6bdb89a7868","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"我国最早的兵书是《孙子兵法》。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"48","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-03f794191c78","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"克劳塞维茨的军事著作代表作是《战争艺术概论》。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"49","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-961f03977013","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"克劳塞维茨认为,军事家应在研究战史的基础上形成理论,提出原则。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"50","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-6b94360abd07","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"据《中国历代战争年表》不完全统计，我国有文字记载的战争有5000多起。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"51","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-6ff2b5b04314","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"外国军事思想最早萌芽于古埃及、巴比伦、亚述等国。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"52","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-ced867a23f26","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"阵法是形成于西周时期的若干调整队形、布置兵力的方法。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"53","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-5770aab3a763","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"中国有史可查的最早的兵书大约初始于西周。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"54","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-2f2dcdd59592","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"中国古代军事思想从哲学高度观察、评论战争,解释战争运动的条件,揭示战争和战争指导规律。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"55","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-f73ab7aba8c0","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"遵义会议纠正了王明“左”倾冒险主义在军事上的错误,重新肯定了以毛泽东为代表的正确军事路线,是毛泽东军事思想发展的一个起点。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"56","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-031fa1c8bca8","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"“早打、大打、打核战争”的观点是邓小平提出来的。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"57","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-ed427ec4866e","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"我军是人民民主专政的坚强柱石,肩负着保卫社会主义祖国、保卫四化建设的光荣使命。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"58","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-1b5ced8c688a","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"江泽民从增强军队战斗力和军队根本职能出发,明确指出: “部队要做到政治合格、军事过硬、作风优良、纪律严明、保障有力。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"59","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-6f7070c8654f","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"游击战、运动战、机械战是中国革命战争的三种基本形式。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"60","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-d30cfdd3d381","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"邓小平指出：“和平问题是东西问题,发展问题是南北问题。”","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"61","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-5202f56f8aae","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第三章","stem":"在和平与发展两大问题中,邓小平一直强调,和平问题是个核心问题,具有更重要的意义。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"62","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-59fd4f8ce03a","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第三章","stem":"习近平强军思想强调，创新是兴国之举、强军之策。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"63","source_category":"肖占中-20251208/第三章/判断题","difficulty":"普通","id":"m-d34d83b9cac6","explanation":"本题考查「第三章·军事思想」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"在古代,由于生产力水平低下、人们认知水平受限,往往把战争归咎于上帝的恩赐、生存的竞争以及人的本性。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"64","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-4a60f9b0e28f","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"火药发明于中国，并迅速在军事上得到全面的发展和应用。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"65","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-17caf98baa7e","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"信息化是军事形态的系统量变过程。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"66","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-6fef751cd4d6","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"当今社会,信息是科技和社会变革最重要的推动因素。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"67","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-83b9671de41b","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"智能化是当前决定战争胜败的关键。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"68","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-a96107dfaf09","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"热兵器战争极大拓展了战争的空间，从二维演进至三维。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"69","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-f07cde2051b9","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"信息系统引起作战方式变革,战争形态转变为信息化战争,服从信息化战争的客观规律。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"70","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-4d197457a973","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"当今世界,新军事革命是以人工智能、清洁能源、量子信息技术、虚拟现实以及生物技术为主的全新技术革命。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"71","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-efc9a086de01","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"信息化战争是信息时代的主体战争形态,今后发生的所有战争,都一定是信息化战争。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"72","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-bd9948fcdd16","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"信息作战是敌对双方运用信息、信息系统和信息化武器进行的","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"73","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-d9d760dbb4a0","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"信息作战的重要特征就是平时和战时界限清晰。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"74","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-5cdc2b97e7a8","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"信息作战主要不是消灭敌方有生力量和摧毁敌军事设施,而是破坏这些有生力量和军事设施赖以发挥作用的基础。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"75","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-03a82508eab9","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"信息作战的主体既可以攻击,亦可以防御，实施攻击和防御行动的是同一个主体。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"76","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-5656d6ba0296","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"信息作战是在机械化作战基础上发展而来的,它高于机械化作战,但仍需机械化作战的紧密配合。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"77","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-b532e5ac3299","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"未来联合作战的信息战样式繁多,涉及领域广泛,全面覆盖了电磁领域、心理领域、计算机网络领域及人文社会领域。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"78","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-046507799671","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"在一个完整的指挥自动化系统中，即整个系统的“手脚”是指情报、监视、侦察系统。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"79","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-fbfde7e5650e","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"全球信息基础设施是由广播、无线电通信和计算机等设备组成的跨国联合体。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"80","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-8f95a8c02f94","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"信息作战是信息时代争夺信息资源的信息非暴力行动。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"81","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-e7f1ec9ca637","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"信息作战是人类的冲突性交往在信息时代条件下的最高表现。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"82","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-e1793b5c5baf","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"信息作战能够在脱离硬杀伤手段的情况下，最大程度发挥其特有功能。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"83","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-b2bff8087d7a","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"从对目标的打击看，信息化战争着眼于火力的强度与密度","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"84","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-49ffec1ccf1b","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第四章","stem":"信息化虽然是在机械化的基础上发展起来的,但作为一种新生事物,它并不包括机械化的全部,而只是包括适应信息化发展的那一部分。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"85","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-150d84f9449e","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第四章","stem":"从对军人的作用看，信息化战争解放了军人的智力。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"86","source_category":"肖占中-20251208/第四章/判断题","difficulty":"普通","id":"m-bab46ca54acf","explanation":"本题考查「第四章·现代战争」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"信息化装备是采用现代技术，具有单一或多种信息功能的装备。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"87","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-cdefb1b6adcd","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"信息化装备在现代战争中的运用使得作战效能降低。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"88","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-428fc30e1f74","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"信息化装备在现代战争中的运用使得战斗节奏加快，时间延长。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"89","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-a521e8eabcae","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"制空权成为信息化战争作战取胜的关键。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"90","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-9973946e8645","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"综合电子信息系统又叫指挥信息系统（美军称其为C4ISR系统）。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"91","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-8c1ec9cb9d56","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"巡航导弹是指以巡航状态在大气层中飞行的有翼导弹。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"92","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-255bfebb70aa","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"目前只有美国、英国、法国、俄罗斯和中国装备了巡航导弹。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"93","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-f159d1925bee","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"核武器已发展到第三代：第一代为原子弹；第二代为氢弹；第三代为增强了某种特殊杀伤破坏作用的核武器，如中子弹。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"94","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-4b5ab4a33a3a","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"利用原子核的自持裂变链式反应原理制成的核武器称为裂变核武器，通常称为氢弹。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"95","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-13f3017e30a4","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"原子弹是利用氢的同位素氘、氚等轻原子核的聚变反应瞬时释放出巨大能量的核武器，亦称聚变弹。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"96","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-ad3df958ed74","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"中子弹的爆炸原理是氘和氚核的纯聚变反应。它能使聚变能的75％～80％以高能中子和γ射线的形式释放出来，以对人员的杀伤作用为主。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"97","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-b83f8b24491c","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"化学武器系利用化学毒剂毒害、扰乱敌有生力量、牵制敌军事行动的装置的总称。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"98","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-d04ee5ec8c27","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"神经性毒剂主要指的是氢氰酸、氯化氰、塔崩和VX。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"99","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-fe26f4e07384","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"糜烂性毒剂是一种直接损伤人体组织细胞，引起皮肤黏膜炎症、糜烂坏死，全身吸收后可造成全身中毒甚至致死的毒剂。其主要代表为芥子气和路易氏剂。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"100","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-a7ee35908b42","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"全身中毒性毒剂主要代表为沙林、梭曼，又称氰类毒剂。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"101","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-f57f1f0808ef","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"窒息性毒剂主要代表为光气和双光气，可以通过皮肤接触引起中毒的毒剂。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"102","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-d7cfd17cb787","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"失能性毒剂是中毒后引起人员中枢神经活动和躯体功能混乱而失去战斗能力的毒剂，一般会引起慢性死亡或造成持久性伤害。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"103","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-063536eeea07","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"刺激性毒剂是以对眼睛、皮肤及上呼吸道的局部刺激作用为特征的毒剂。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"104","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-d7ff5067baf7","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"生物武器是以生物战剂杀伤人畜、毁坏植物的武器，不属于大规模杀伤性武器。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"105","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-fdfbb47a1f0e","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"新概念武器是指在工作原理、毁伤机理和作战运用方式与传统武器有显著不同的各类高技术武器的统称。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"106","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-464d32286957","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"定向能武器是利用定向发射的电磁波束、高能激光束、高能粒子束直接攻击目标的武器。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"107","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-68ac81431ece","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"动能武器是指利用具有巨大动能的非爆炸性战斗部，直接碰撞并摧毁目标的武器。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"108","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-fb23dafc1d87","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"次声武器指以频率高于200赫兹的次声波杀伤有生力量的武器。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"109","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-7be5e0c60513","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"人工智能武器是指利用人工智能技术研制的具有某种智能特征的武器系统，主要有智能弹药和智能机器人两大类。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"110","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-0515113725a8","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"基因武器又称遗传工程武器或DNA武器，也称“人种炸弹”，是针对所有民族或种族群体的武器。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"111","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-091b0fbf7278","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"非致命武器是利用声、光、电磁及化学、生物等技术手段，使人员暂时或部分丧失作战能力的武器。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"A","type":"single","kind":"judge","source_number":"112","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-c2edcff7c901","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述正确，正确答案是“正确”。"},{"chapter":"第五章","stem":"武器装备的隐身化就是通过高科技使武器装备肉眼不可见。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"113","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-b3b0076c9b12","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第五章","stem":"航母作战时，只需搭载足够数量的舰载机即可。","options":[{"label":"A","text":"正确"},{"label":"B","text":"错误"}],"answer":"B","type":"single","kind":"judge","source_number":"114","source_category":"肖占中-20251208/第五章/判断题","difficulty":"普通","id":"m-a4c2d1c08683","explanation":"本题考查「第五章·信息化装备」。本题为判断题，题干表述错误，正确答案是“错误”。"},{"chapter":"第一章","stem":"国防是国家为了防备和抵抗（），制止武装颠覆，保卫国家主权、统一、领土完整和安全所进行的军事活动。","options":[],"answers":["侵略"],"answer":"侵略","type":"fill","kind":"fill","source_number":"1","source_category":"肖占中-20251208/第一章/填空题","difficulty":"简单","id":"m-4380e021bd87","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：侵略。"},{"chapter":"第一章","stem":"大规模修筑长城始于（）朝时期。","options":[],"answers":["秦"],"answer":"秦","type":"fill","kind":"fill","source_number":"2","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-038ef2f2f691","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：秦。"},{"chapter":"第一章","stem":"京杭大运河兴建于（）朝时期。","options":[],"answers":["隋"],"answer":"隋","type":"fill","kind":"fill","source_number":"3","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-7b74a1783459","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：隋。"},{"chapter":"第一章","stem":"古代海防工程建设始于（）朝时期。","options":[],"answers":["明"],"answer":"明","type":"fill","kind":"fill","source_number":"4","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-495271d6fd6f","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：明。"},{"chapter":"第一章","stem":"1884年至1885年，中法交战，爱国将领（）率领的清军取得镇南关大捷。","options":[],"answers":["冯子材"],"answer":"冯子材","type":"fill","kind":"fill","source_number":"5","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-07e486bbe7d0","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：冯子材。"},{"chapter":"第一章","stem":"八国联军于（）年，发动了侵华战争。","options":[],"answers":["1900"],"answer":"1900","type":"fill","kind":"fill","source_number":"6","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-d4a5a3b72915","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：1900。"},{"chapter":"第一章","stem":"八国联军侵华，清政府战败，清政府与八国为达标的侵略者签订了《（）》。","options":[],"answers":["辛丑条约"],"answer":"辛丑条约","type":"fill","kind":"fill","source_number":"7","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-48f3897b951e","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：辛丑条约。"},{"chapter":"第一章","stem":"（）年，中国共产党成立，中国工人阶级开始以自觉的姿态登上历史舞台。","options":[],"answers":["1921"],"answer":"1921","type":"fill","kind":"fill","source_number":"8","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-f0942025190b","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：1921。"},{"chapter":"第一章","stem":"《（）》中的国防条款在国防法规体系中居于最高地位。","options":[],"answers":["中华人民共和国宪法"],"answer":"中华人民共和国宪法","type":"fill","kind":"fill","source_number":"9","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-f905f3c9ec98","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：中华人民共和国宪法。"},{"chapter":"第一章","stem":"被誉为“兵学盛典”的《孙子兵法》的作者是（）。","options":[],"answers":["孙武"],"answer":"孙武","type":"fill","kind":"fill","source_number":"10","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-659e175ea840","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：孙武。"},{"chapter":"第一章","stem":"中国人民解放军信息支援部队成立于（）年。","options":[],"answers":["2024"],"answer":"2024","type":"fill","kind":"fill","source_number":"11","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-77d364ba4744","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：2024。"},{"chapter":"第一章","stem":"中国人民解放军战区共有五个，分别是（）、（）、中部战区、（）和（）。","options":[],"answers":["东部战区","南部战区","西部战区","北部战区"],"answer":"东部战区；南部战区；西部战区；北部战区","type":"fill","kind":"fill","source_number":"12","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-a02fcbc9e751","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：第1空：东部战区；第2空：南部战区；第3空：西部战区；第4空：北部战区。"},{"chapter":"第一章","stem":"中国人民解放军（）军是中国人民解放军新的军种，由第二炮兵更名而来。","options":[],"answers":["火箭"],"answer":"火箭","type":"fill","kind":"fill","source_number":"13","source_category":"肖占中-20251208/第一章/填空题","difficulty":"普通","id":"m-213b93665e40","explanation":"本题考查「第一章·中国国防」。本题为填空题，正确答案是：火箭。"},{"chapter":"第二章","stem":"国家安全,是指国家政权、主权、统一和领土完整、（）、经济社会可持续发展和国家其他重大利益相对处于没有危险和不受内外威胁的状态","options":[],"answers":["人民福祉"],"answer":"人民福祉","type":"fill","kind":"fill","source_number":"14","source_category":"肖占中-20251208/第二章/填空题","difficulty":"","id":"m-8bcc4a7ab430","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：人民福祉。"},{"chapter":"第二章","stem":"（）是国家强盛的前提。","options":[],"answers":["社会稳定"],"answer":"社会稳定","type":"fill","kind":"fill","source_number":"15","source_category":"肖占中-20251208/第二章/填空题","difficulty":"","id":"m-8116a22c84a8","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：社会稳定。"},{"chapter":"第二章","stem":"（）是国家安全的根本保障。","options":[],"answers":["军事安全"],"answer":"军事安全","type":"fill","kind":"fill","source_number":"16","source_category":"肖占中-20251208/第二章/填空题","difficulty":"","id":"m-c7d3efa74e68","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：军事安全。"},{"chapter":"第二章","stem":"国家安全是国家生存和发展最基本最重要的( )。","options":[],"answers":["前提"],"answer":"前提","type":"fill","kind":"fill","source_number":"17","source_category":"肖占中-20251208/第二章/填空题","difficulty":"简单","id":"m-d8d0ef95bf9c","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：前提。"},{"chapter":"第二章","stem":"安全既是一种安全状态,也包含维持这种状态的( )。","options":[],"answers":["能力"],"answer":"能力","type":"fill","kind":"fill","source_number":"18","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-ead031fa4a16","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：能力。"},{"chapter":"第二章","stem":"习近平所指出：“当前我国国家安全内涵和( )比历史上任何时候都要丰富。”","options":[],"answers":["外延"],"answer":"外延","type":"fill","kind":"fill","source_number":"19","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-dc4ce43f45de","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：外延。"},{"chapter":"第二章","stem":"( )安全是整个国家安全体系的依托和基础。","options":[],"answers":["国土"],"answer":"国土","type":"fill","kind":"fill","source_number":"20","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-089b84dc411b","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：国土。"},{"chapter":"第二章","stem":"( )是一个国家和民族的精神和灵魂。","options":[],"answers":["文化"],"answer":"文化","type":"fill","kind":"fill","source_number":"21","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-2cb6413b6a48","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：文化。"},{"chapter":"第二章","stem":"一国的( )安全主要取决于该国政府执行的国内政策。","options":[],"answers":["社会"],"answer":"社会","type":"fill","kind":"fill","source_number":"22","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-c1609ebe0bdd","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：社会。"},{"chapter":"第二章","stem":"资源安全是一个国家或地区可以持续、稳定、及时、足量和以经济的方式获取所需( )资源的状态。","options":[],"answers":["自然"],"answer":"自然","type":"fill","kind":"fill","source_number":"23","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-a7ef913ae19b","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：自然。"},{"chapter":"第二章","stem":"总体国家安全观以确保“( )”奋斗目标的实现为根本使命。","options":[],"answers":["两个一百年"],"answer":"两个一百年","type":"fill","kind":"fill","source_number":"24","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-356962c9226d","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：两个一百年。"},{"chapter":"第二章","stem":"国家利益中的( )利益是涉及国家生存与发展的基本条件,主要包括国家主权独立和领土完整、政治经济秩序运转正常及社会稳定安宁。","options":[],"answers":["核心"],"answer":"核心","type":"fill","kind":"fill","source_number":"25","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-76f47a5de55f","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：核心。"},{"chapter":"第二章","stem":"国家安全体系的不( ),本身就是国家的不安全因素。","options":[],"answers":["健全"],"answer":"健全","type":"fill","kind":"fill","source_number":"26","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-17bff92a25e3","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：健全。"},{"chapter":"第二章","stem":"在世界各国中,中国的面积仅次于俄罗斯和( ),居世界第三位。","options":[],"answers":["加拿大"],"answer":"加拿大","type":"fill","kind":"fill","source_number":"27","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-df7157840c1e","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：加拿大。"},{"chapter":"第二章","stem":"“维也纳格局”形成于( )世纪初。","options":[],"answers":["19&&十九"],"answer":"19&&十九","type":"fill","kind":"fill","source_number":"28","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-ff31169bb49e","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：19&&十九。"},{"chapter":"第二章","stem":"第二次世界大战爆发于( )年。","options":[],"answers":["1939&&一九三九"],"answer":"1939&&一九三九","type":"fill","kind":"fill","source_number":"29","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-afd227d153f5","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：1939&&一九三九。"},{"chapter":"第二章","stem":"( )是世界上最大的发展中国家。","options":[],"answers":["中国&&中华人民共和国"],"answer":"中国&&中华人民共和国","type":"fill","kind":"fill","source_number":"30","source_category":"肖占中-20251208/第二章/填空题","difficulty":"普通","id":"m-9cc726b31144","explanation":"本题考查「第二章·国家安全」。本题为填空题，正确答案是：中国&&中华人民共和国。"},{"chapter":"第三章","stem":"军事思想对军事实践具有（ ）和根本的指导作用。","options":[],"answers":["宏观"],"answer":"宏观","type":"fill","kind":"fill","source_number":"31","source_category":"肖占中-20251208/第三章/填空题","difficulty":"简单","id":"m-e70523446330","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：宏观。"},{"chapter":"第三章","stem":"军事思想对于军事（ ）起着巨大的能动的反作用。","options":[],"answers":["实践"],"answer":"实践","type":"fill","kind":"fill","source_number":"32","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-82b2dd8ba572","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：实践。"},{"chapter":"第三章","stem":"战争是不以人的（ ）为转移的客观物质运动。","options":[],"answers":["意志"],"answer":"意志","type":"fill","kind":"fill","source_number":"33","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-bcab5a3d8cc8","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：意志。"},{"chapter":"第三章","stem":"马克思主义从历史唯物主义的观点出发,认为（ ）是历史的主人。","options":[],"answers":["人民群众&&人民&&群众"],"answer":"人民群众&&人民&&群众","type":"fill","kind":"fill","source_number":"34","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-c91ec3325e51","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：人民群众&&人民&&群众。"},{"chapter":"第三章","stem":"《孙子兵法》的作者是（ ）。","options":[],"answers":["孙武"],"answer":"孙武","type":"fill","kind":"fill","source_number":"35","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-d667a6ecfd5c","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：孙武。"},{"chapter":"第三章","stem":"近代无产阶级军事思想以（ ）军事理论为代表。","options":[],"answers":["马克思主义"],"answer":"马克思主义","type":"fill","kind":"fill","source_number":"36","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-4a8c029a0deb","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：马克思主义。"},{"chapter":"第三章","stem":"克劳斯维茨的军事理论著作是《（ ）》。","options":[],"answers":["战争论&&"],"answer":"战争论&&","type":"fill","kind":"fill","source_number":"37","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-7ccc688f7db7","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：战争论&&。"},{"chapter":"第三章","stem":"克劳塞维茨在总结和分析大量战史的基础上，提出了“（ ）是比进攻强的一种作战形式”的思想。","options":[],"answers":["防御"],"answer":"防御","type":"fill","kind":"fill","source_number":"38","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-c75d358312c8","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：防御。"},{"chapter":"第三章","stem":"“先胜”这个概念最早见之于《（ ）》。","options":[],"answers":["孙子兵法"],"answer":"孙子兵法","type":"fill","kind":"fill","source_number":"39","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-91ee37a76e62","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：孙子兵法。"},{"chapter":"第三章","stem":"（ ）是中国现存最早、影响最大、流传最广的兵书,被公认为是“世界第一兵书”。","options":[],"answers":["孙子兵法&&《孙子兵法》"],"answer":"孙子兵法&&《孙子兵法》","type":"fill","kind":"fill","source_number":"40","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-195e5f979a72","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：孙子兵法&&《孙子兵法》。"},{"chapter":"第三章","stem":"中国古代军事思想把崇尚道义,追求和平作为研究军事问题的（ ）取向。","options":[],"answers":["价值"],"answer":"价值","type":"fill","kind":"fill","source_number":"41","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-38453dc545fe","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：价值。"},{"chapter":"第三章","stem":"在井冈山斗争中，毛泽东提出了“（ ）”的游击战争的基本作战原则。","options":[],"answers":["十六字诀"],"answer":"十六字诀","type":"fill","kind":"fill","source_number":"42","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-47e25fd48890","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：十六字诀。"},{"chapter":"第三章","stem":"1985年，邓小平率领全军实行军队建设指导思想的战略性转变,作出了裁减军队员额（ ）万的战略决策。","options":[],"answers":["100&&一百"],"answer":"100&&一百","type":"fill","kind":"fill","source_number":"43","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-473831d9d1ed","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：100&&一百。"},{"chapter":"第三章","stem":"习近平提出的（ ）思想，开拓了中国特色强军之路，把当代中国马克思主义军事理论和军事实践发展推向新境界。","options":[],"answers":["强军"],"answer":"强军","type":"fill","kind":"fill","source_number":"44","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-a8740fb29bb6","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：强军。"},{"chapter":"第三章","stem":"毛泽东指出：“优势而无（ ），不是真正的优势,也没有主动”。","options":[],"answers":["准备"],"answer":"准备","type":"fill","kind":"fill","source_number":"45","source_category":"肖占中-20251208/第三章/填空题","difficulty":"普通","id":"m-ffdd0b78e52c","explanation":"本题考查「第三章·军事思想」。本题为填空题，正确答案是：准备。"},{"chapter":"第四章","stem":"克劳塞维茨指出：“战争是迫使敌人服从我们意志的一种（ ）行为。”","options":[],"answers":["暴力"],"answer":"暴力","type":"fill","kind":"fill","source_number":"46","source_category":"肖占中-20251208/第四章/填空题","difficulty":"简单","id":"m-945d5c6862ca","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：暴力。"},{"chapter":"第四章","stem":"（ ）是阶级斗争的最高形式。","options":[],"answers":["战争"],"answer":"战争","type":"fill","kind":"fill","source_number":"47","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-2373f6fefc4e","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：战争。"},{"chapter":"第四章","stem":"（ ）兵器杀伤作用的发挥依赖于人的体能。","options":[],"answers":["冷"],"answer":"冷","type":"fill","kind":"fill","source_number":"48","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-1672aa6654af","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：冷。"},{"chapter":"第四章","stem":"体制编制的构成是先进的技术和武器装备以及军事学说的具体（ ）。","options":[],"answers":["体现"],"answer":"体现","type":"fill","kind":"fill","source_number":"49","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-a99e1cdc854e","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：体现。"},{"chapter":"第四章","stem":"当今战争,信息成了战斗力的（ ）。","options":[],"answers":["核心"],"answer":"核心","type":"fill","kind":"fill","source_number":"50","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-df8ee3c6ff3c","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：核心。"},{"chapter":"第四章","stem":"信息化使作战效能呈（ ）数级增加。","options":[],"answers":["指"],"answer":"指","type":"fill","kind":"fill","source_number":"51","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-5c32678e4deb","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：指。"},{"chapter":"第四章","stem":"机械化战争亦称“（ ）制胜论”。","options":[],"answers":["坦克"],"answer":"坦克","type":"fill","kind":"fill","source_number":"52","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-07bcda4105a9","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：坦克。"},{"chapter":"第四章","stem":"机械化军事变革开始于（ ）世纪末。","options":[],"answers":["19&&十九"],"answer":"19&&十九","type":"fill","kind":"fill","source_number":"53","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-c8088c880dac","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：19&&十九。"},{"chapter":"第四章","stem":"1915年8月,福斯特工厂制作出了第一辆坦克,标志着武器装备（ ）化的开始。","options":[],"answers":["机械"],"answer":"机械","type":"fill","kind":"fill","source_number":"54","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-e597b712acd9","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：机械。"},{"chapter":"第四章","stem":"作战（ ）指的是实现战争目的的基本作战方法。","options":[],"answers":["样式&&方式"],"answer":"样式&&方式","type":"fill","kind":"fill","source_number":"55","source_category":"肖占中-20251208/第四章/填空题","difficulty":"普通","id":"m-d5c2c251b54e","explanation":"本题考查「第四章·现代战争」。本题为填空题，正确答案是：样式&&方式。"},{"chapter":"第五章","stem":"按信息化装备的性质可分为进攻类信息化装备、防御类信息化装备和（）类信息化装备。","options":[],"answers":["支援"],"answer":"支援","type":"fill","kind":"fill","source_number":"56","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-ffa1a763f3e5","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：支援。"},{"chapter":"第五章","stem":"按信息化装备的杀伤效应可分为“硬杀伤”类信息化装备和“（）”类信息化装备。","options":[],"answers":["软杀伤"],"answer":"软杀伤","type":"fill","kind":"fill","source_number":"57","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-84a58cd812e4","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：软杀伤。"},{"chapter":"第五章","stem":"传统武器装备主要由（）和能量两大要素构成。","options":[],"answers":["物质"],"answer":"物质","type":"fill","kind":"fill","source_number":"58","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-bd070dbf111b","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：物质。"},{"chapter":"第五章","stem":"20世纪90年代初，我国著名科学家（）提出了“综合集成”的系统学概念。","options":[],"answers":["钱学森"],"answer":"钱学森","type":"fill","kind":"fill","source_number":"59","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-2008227ced1e","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：钱学森。"},{"chapter":"第五章","stem":"所谓精确化，就是利用信息技术提高武器装备的（）精度，从而提高作战效能。","options":[],"answers":["命中"],"answer":"命中","type":"fill","kind":"fill","source_number":"60","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-dee0d68a22ee","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：命中。"},{"chapter":"第五章","stem":"信息化装备的运用使战场（）无限扩大。","options":[],"answers":["空间"],"answer":"空间","type":"fill","kind":"fill","source_number":"61","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-9cdb297c0601","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：空间。"},{"chapter":"第五章","stem":"近期几场局部战争表明,（）优势是争夺战争胜利的关键。","options":[],"answers":["信息"],"answer":"信息","type":"fill","kind":"fill","source_number":"62","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-aeaf387231a3","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：信息。"},{"chapter":"第五章","stem":"信息化装备的研制重点向新（）、新领域发展。","options":[],"answers":["空间"],"answer":"空间","type":"fill","kind":"fill","source_number":"63","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-235b07b6df99","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：空间。"},{"chapter":"第五章","stem":"一体化是未来军队（）_自动化的重要发展趋势。","options":[],"answers":["指挥"],"answer":"指挥","type":"fill","kind":"fill","source_number":"64","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-5391c3e59f4a","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：指挥。"},{"chapter":"第五章","stem":"航母的舰载机作战半径一般都在（）千米以上。","options":[],"answers":["600&&六百"],"answer":"600&&六百","type":"fill","kind":"fill","source_number":"65","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-a99cc27413a6","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：600&&六百。"},{"chapter":"第五章","stem":"美国的“民兵-３”导弹是典型的（）弹道导弹。","options":[],"answers":["战略"],"answer":"战略","type":"fill","kind":"fill","source_number":"66","source_category":"肖占中-20251208/第五章/填空题","difficulty":"普通","id":"m-50fab10467e2","explanation":"本题考查「第五章·信息化装备」。本题为填空题，正确答案是：战略。"}]}</script>
+  <script>
+    (function () {
+      'use strict';
+
+      const BANK = JSON.parse(document.getElementById('question-bank').textContent);
+      const ALL = BANK.questions || [];
+      const CHAPTERS = BANK.meta.chapters || [];
+      const ROUND_SIZE = 20;
+      const STORAGE_KEYS = BANK.meta.storage || {
+        used: 'xzt-quiz-used-v1',
+        reviewUsed: 'xzt-wrong-review-used-v1',
+        wrong: 'xzt-wrong-v1'
+      };
+
+      const app = document.getElementById('app');
+      const bankMeta = document.getElementById('bankMeta');
+
+      const state = {
+        view: 'home',
+        mode: 'normal',
+        questions: [],
+        index: 0,
+        records: [],
+        selected: new Set()
+      };
+
+      const memorySets = {};
+      let memoryWrongMap = {};
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+        });
+      }
+
+      function pick(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function shuffle(list) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = list[i];
+          list[i] = list[j];
+          list[j] = tmp;
+        }
+        return list;
+      }
+
+      function shuffleQuestionOptions(question) {
+        if (question.type === 'fill') return Object.assign({}, question);
+        const correctLabels = new Set(question.answer.split(''));
+        const items = question.options.map(function (option) {
+          return {
+            text: option.text,
+            correct: correctLabels.has(option.label)
+          };
+        });
+        shuffle(items);
+        const options = [];
+        const answer = [];
+        items.forEach(function (item, index) {
+          const label = String.fromCharCode(65 + index);
+          options.push({ label: label, text: item.text });
+          if (item.correct) answer.push(label);
+        });
+        return Object.assign({}, question, {
+          options: options,
+          answer: answer.sort().join('')
+        });
+      }
+
+      function loadIdSet(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return new Set(memorySets[key] || []);
+          const parsed = JSON.parse(raw);
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch (err) {
+          return new Set(memorySets[key] || []);
+        }
+      }
+
+      function saveIdSet(key, set) {
+        const arr = Array.from(set);
+        memorySets[key] = arr;
+        try {
+          localStorage.setItem(key, JSON.stringify(arr));
+        } catch (err) {
+          // 本地文件环境下如果 localStorage 不可用，就只在当前页面内记「已抽过」。
+        }
+      }
+
+      function loadWrongMap() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.wrong);
+          if (!raw) return Object.assign({}, memoryWrongMap);
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+            ? parsed
+            : Object.assign({}, memoryWrongMap);
+        } catch (err) {
+          return Object.assign({}, memoryWrongMap);
+        }
+      }
+
+      function saveWrongMap(map) {
+        memoryWrongMap = Object.assign({}, map);
+        try {
+          localStorage.setItem(STORAGE_KEYS.wrong, JSON.stringify(map));
+        } catch (err) {
+          // 同上，localStorage 不可用时只保留在内存中。
+        }
+      }
+
+      function getWrongEntries() {
+        const map = loadWrongMap();
+        const byId = new Map();
+        ALL.forEach(function (q) { byId.set(q.id, q); });
+        return Object.keys(map)
+          .map(function (id) { return { question: byId.get(id), record: map[id] }; })
+          .filter(function (item) { return item.question && item.record; })
+          .sort(function (a, b) {
+            return (b.record.lastWrongAt || 0) - (a.record.lastWrongAt || 0);
+          });
+      }
+
+      function recordWrong(question, selected, skipped) {
+        const map = loadWrongMap();
+        const prev = map[question.id] || {};
+        let selectedTexts;
+        if (question.type === 'fill') {
+          selectedTexts = selected.map(function (text) {
+            return text ? text : '（空）';
+          });
+        } else {
+          selectedTexts = selected.map(function (label) {
+            const option = question.options.find(function (item) {
+              return item.label === label;
+            });
+            return option ? option.text : '';
+          }).filter(Boolean);
+        }
+        map[question.id] = {
+          selected: Array.isArray(selected) ? selected.join('；') : String(selected || ''),
+          selectedTexts: selectedTexts,
+          skipped: Boolean(skipped),
+          count: (prev.count || 0) + 1,
+          lastWrongAt: Date.now()
+        };
+        saveWrongMap(map);
+      }
+
+      function clearWrongBankData() {
+        memoryWrongMap = {};
+        memorySets[STORAGE_KEYS.reviewUsed] = [];
+        try {
+          localStorage.removeItem(STORAGE_KEYS.wrong);
+          localStorage.removeItem(STORAGE_KEYS.reviewUsed);
+        } catch (err) {
+          // 忽略
+        }
+      }
+
+      function drawRound() {
+        const validIds = new Set(ALL.map(function (q) { return q.id; }));
+        const used = loadIdSet(STORAGE_KEYS.used);
+        Array.from(used).forEach(function (id) {
+          if (!validIds.has(id)) used.delete(id);
+        });
+        if (used.size >= ALL.length) used.clear();
+
+        const byChapter = new Map();
+        CHAPTERS.forEach(function (chapter) {
+          byChapter.set(chapter, ALL.filter(function (q) { return q.chapter === chapter; }));
+        });
+
+        const base = Math.floor(ROUND_SIZE / CHAPTERS.length);
+        const remainder = ROUND_SIZE % CHAPTERS.length;
+        const chapterOrder = shuffle(CHAPTERS.slice());
+        const targetByChapter = new Map();
+        chapterOrder.forEach(function (chapter, index) {
+          targetByChapter.set(chapter, base + (index < remainder ? 1 : 0));
+        });
+
+        const chosen = [];
+        const chosenIds = new Set();
+
+        chapterOrder.forEach(function (chapter) {
+          const target = targetByChapter.get(chapter) || 0;
+          const pool = byChapter.get(chapter) || [];
+          const preferred = shuffle(pool.filter(function (q) {
+            return !used.has(q.id) && !chosenIds.has(q.id);
+          }));
+          const fallback = shuffle(pool.filter(function (q) {
+            return used.has(q.id) && !chosenIds.has(q.id);
+          }));
+          const candidates = preferred.concat(fallback).slice(0, target);
+          candidates.forEach(function (q) {
+            chosen.push(q);
+            chosenIds.add(q.id);
+          });
+        });
+
+        while (chosen.length < ROUND_SIZE) {
+          let pool = ALL.filter(function (q) {
+            return !used.has(q.id) && !chosenIds.has(q.id);
+          });
+          if (!pool.length) {
+            pool = ALL.filter(function (q) { return !chosenIds.has(q.id); });
+          }
+          if (!pool.length) break;
+          const q = pick(pool);
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+
+        chosen.forEach(function (q) { used.add(q.id); });
+        saveIdSet(STORAGE_KEYS.used, used);
+        return shuffle(chosen).map(shuffleQuestionOptions);
+      }
+
+      function drawReviewRound() {
+        const entries = getWrongEntries();
+        if (!entries.length) return [];
+        const pool = entries.map(function (item) { return item.question; });
+        const poolIds = new Set(pool.map(function (q) { return q.id; }));
+        const used = loadIdSet(STORAGE_KEYS.reviewUsed);
+        Array.from(used).forEach(function (id) {
+          if (!poolIds.has(id)) used.delete(id);
+        });
+        if (used.size >= pool.length) used.clear();
+
+        const target = Math.min(ROUND_SIZE, pool.length);
+        const fresh = pool.filter(function (q) { return !used.has(q.id); });
+        let chosen;
+
+        if (fresh.length >= target) {
+          chosen = shuffle(fresh.slice()).slice(0, target);
+        } else {
+          const usedQuestions = shuffle(pool.filter(function (q) {
+            return used.has(q.id);
+          }));
+          chosen = shuffle(fresh.slice()).concat(usedQuestions).slice(0, target);
+        }
+
+        chosen.forEach(function (q) { used.add(q.id); });
+        saveIdSet(STORAGE_KEYS.reviewUsed, used);
+        return shuffle(chosen).map(shuffleQuestionOptions);
+      }
+
+      function startNormalRound() {
+        state.mode = 'normal';
+        state.view = 'quiz';
+        state.questions = drawRound();
+        state.index = 0;
+        state.records = new Array(state.questions.length).fill(null);
+        state.selected = new Set();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function startReviewRound() {
+        const questions = drawReviewRound();
+        if (!questions.length) {
+          renderWrongBank();
+          return;
+        }
+        state.mode = 'review';
+        state.view = 'quiz';
+        state.questions = questions;
+        state.index = 0;
+        state.records = new Array(questions.length).fill(null);
+        state.selected = new Set();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function restartRound() {
+        if (state.mode === 'review') startReviewRound();
+        else startNormalRound();
+      }
+
+      function goHomeFromQuiz() {
+        const answered = state.records.some(function (record) { return Boolean(record); });
+        if (answered && !window.confirm('退出本轮？当前答题进度不会保存。')) return;
+        renderHome();
+      }
+
+      function answerDisplay(question, letters) {
+        if (!letters) return '';
+        return String(letters).split('').map(function (label) {
+          const option = question.options.find(function (item) { return item.label === label; });
+          return '<span><strong>' + escapeHtml(label) + '</strong>. ' +
+            escapeHtml(option ? option.text : '') + '</span>';
+        }).join('；');
+      }
+
+      function answerTextDisplay(question, letters) {
+        if (!letters) return '';
+        return String(letters).split('').map(function (label) {
+          const option = question.options.find(function (item) { return item.label === label; });
+          return option ? option.text : '';
+        }).filter(Boolean).join('；');
+      }
+
+      function questionKind(question) {
+        return question.kind || question.type;
+      }
+
+      function questionKindLabel(question) {
+        const kind = questionKind(question);
+        if (kind === 'multi') return '多选题';
+        if (kind === 'judge') return '判断题';
+        if (kind === 'fill') return '填空题';
+        return '单选题';
+      }
+
+      function answerTagClass(question) {
+        const kind = questionKind(question);
+        if (kind === 'multi') return 'multi';
+        if (kind === 'judge') return 'judge';
+        if (kind === 'fill') return 'fill';
+        return '';
+      }
+
+      function correctAnswerDisplay(question) {
+        if (question.type === 'fill') {
+          return question.answers.map(function (answer, index) {
+            return (question.answers.length > 1 ? '第' + (index + 1) + '空：' : '') +
+              escapeHtml(answer);
+          }).join('；');
+        }
+        return answerDisplay(question, question.answer);
+      }
+
+      function correctAnswerText(question) {
+        if (question.type === 'fill') return question.answers.join('；');
+        return answerTextDisplay(question, question.answer);
+      }
+
+      function userAnswerDisplay(question, record) {
+        if (record.skipped) return '未作答（跳过）';
+        if (question.type === 'fill') {
+          const selected = Array.isArray(record.selected) ? record.selected : [];
+          if (!selected.length) return '';
+          return question.answers.map(function (_, index) {
+            const value = selected[index] || '';
+            return (question.answers.length > 1 ? '第' + (index + 1) + '空：' : '') +
+              escapeHtml(value || '（空）');
+          }).join('；');
+        }
+        return answerDisplay(question, record.selected.join(''));
+      }
+
+      function feedbackHtml(question, record) {
+        const ok = record.correct;
+        const skipped = Boolean(record.skipped);
+        const cls = skipped ? 'skipped' : (ok ? 'ok' : 'bad');
+        const title = skipped ? '⏭ 已跳过' : (ok ? '✓ 回答正确' : '✗ 回答错误');
+        let html = '<div class="feedback ' + cls + '" aria-live="polite">' +
+          '<div class="feedback-title">' + title + '</div>' +
+          '<div class="answer-line"><strong>正确答案：</strong>' +
+          correctAnswerDisplay(question) + '</div>';
+
+        if (skipped) {
+          html += '<div class="answer-line"><strong>本题已加入错题库。</strong></div>';
+        } else if (!ok) {
+          html += '<div class="answer-line"><strong>你的答案：</strong>' +
+            userAnswerDisplay(question, record) + '</div>';
+        }
+        html += '<div class="explanation"><strong>解析：</strong>' +
+          escapeHtml(question.explanation || '本题考查本章相关知识点的规范表述。') + '</div>';
+        html += '</div>';
+        return html;
+      }
+
+      function renderHome() {
+        state.view = 'home';
+        const wrongCount = getWrongEntries().length;
+
+        app.innerHTML =
+          '<div class="view-top">' +
+            '<a class="link-btn" href="index.html">← 切换科目</a>' +
+            '<span class="view-title">科目首页</span>' +
+          '</div>' +
+          '<section class="home-grid">' +
+            '<button type="button" class="home-card primary-home" id="startBtn">' +
+              '<span class="home-icon">▶</span>' +
+              '<span class="home-card-body">' +
+                '<span class="home-title">开始答题</span>' +
+                '<span class="home-desc">' + escapeHtml(BANK.meta.homeRule || '每轮 20 题') + '</span>' +
+              '</span>' +
+              '<span class="home-arrow">→</span>' +
+            '</button>' +
+            '<button type="button" class="home-card" id="wrongBankBtn">' +
+              '<span class="home-icon">✎</span>' +
+              '<span class="home-card-body">' +
+                '<span class="home-title">错题库 <span class="count-badge">' + wrongCount + '</span></span>' +
+                '<span class="home-desc">查看做错的题，并从错题池单独抽题回顾</span>' +
+              '</span>' +
+              '<span class="home-arrow">→</span>' +
+            '</button>' +
+          '</section>' +
+          '<p class="home-note">答错的题会自动收进“错题库”，并保存在本机浏览器；做过的题会尽量不重复抽取。</p>';
+
+        document.getElementById('startBtn').addEventListener('click', startNormalRound);
+        document.getElementById('wrongBankBtn').addEventListener('click', renderWrongBank);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderWrongBank() {
+        state.view = 'wrong';
+        const entries = getWrongEntries();
+        const count = entries.length;
+        let listHtml;
+
+        if (!count) {
+          listHtml =
+            '<div class="empty-state">' +
+              '<div class="empty-icon">✓</div>' +
+              '<h3>错题库还是空的</h3>' +
+              '<p>做完一轮后，答错的题会自动收进这里。</p>' +
+              '<button type="button" class="btn btn-primary" id="goStartBtn">开始答题</button>' +
+            '</div>';
+        } else {
+          listHtml = '<div class="wrong-list">' + entries.map(function (item) {
+            const q = item.question;
+            const record = item.record;
+            return '<div class="wrong-item">' +
+              '<div class="tags">' +
+                '<span class="tag">' + escapeHtml(q.chapter) + '</span>' +
+                '<span class="tag ' + answerTagClass(q) + '">' +
+                  questionKindLabel(q) +
+                '</span>' +
+                (record.count > 1 ? '<span class="wrong-count">错 ' + record.count + ' 次</span>' : '') +
+              '</div>' +
+              '<div class="wrong-stem">' + escapeHtml(q.stem) + '</div>' +
+              '<div class="wrong-answer"><strong>正确答案：</strong>' +
+                escapeHtml(correctAnswerText(q)) + '</div>' +
+              (record.selectedTexts && record.selectedTexts.length
+                ? '<div class="wrong-answer"><strong>' + (q.type === 'fill' ? '最近作答：' : '最近错选：') + '</strong>' +
+                  record.selectedTexts.map(function (text) { return escapeHtml(text); }).join('；') + '</div>'
+                : (record.selected
+                  ? '<div class="wrong-answer"><strong>' + (q.type === 'fill' ? '最近作答：' : '最近错选：') + '</strong>' +
+                    escapeHtml(q.type === 'fill' ? record.selected : answerTextDisplay(q, record.selected)) + '</div>'
+                  : (record.skipped
+                    ? '<div class="wrong-answer"><strong>最近：</strong>跳过</div>'
+                    : ''))) +
+            '</div>';
+          }).join('') + '</div>';
+        }
+
+        app.innerHTML =
+          '<section class="card">' +
+            '<div class="view-top">' +
+              '<button type="button" class="link-btn" id="wrongHomeBtn">← 返回首页</button>' +
+              '<span class="view-title">错题库</span>' +
+            '</div>' +
+            '<div class="wrong-head">' +
+              '<div>' +
+                '<h2>错题库</h2>' +
+                '<p class="result-note">共 ' + count + ' 道错题。错题回顾会从错题库随机抽取最多 20 题；答对不会自动移出，可手动清空。</p>' +
+              '</div>' +
+              '<div>' +
+                '<button type="button" class="btn btn-primary" id="reviewBtn"' +
+                  (count ? '' : ' disabled') + '>错题回顾</button>' +
+              '</div>' +
+            '</div>' +
+            listHtml +
+            '<div class="actions">' +
+              '<button type="button" class="btn btn-ghost" id="clearWrongBtn"' +
+                (count ? '' : ' disabled') + '>清空错题库</button>' +
+            '</div>' +
+          '</section>';
+
+        document.getElementById('wrongHomeBtn').addEventListener('click', renderHome);
+        document.getElementById('reviewBtn').addEventListener('click', startReviewRound);
+        document.getElementById('clearWrongBtn').addEventListener('click', onClearWrongBank);
+        const goStartBtn = document.getElementById('goStartBtn');
+        if (goStartBtn) {
+          goStartBtn.addEventListener('click', startNormalRound);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function onClearWrongBank() {
+        if (!getWrongEntries().length) return;
+        if (!window.confirm('确定清空错题库吗？清空后无法恢复。')) return;
+        clearWrongBankData();
+        renderWrongBank();
+      }
+
+      function renderQuestion() {
+        const question = state.questions[state.index];
+        if (!question) {
+          startNormalRound();
+          return;
+        }
+
+        state.view = 'quiz';
+        const total = state.questions.length;
+        const record = state.records[state.index];
+        const answered = Boolean(record);
+        const isMulti = question.type === 'multi';
+        const isFill = question.type === 'fill';
+        const selected = answered ? new Set(record.selected) : state.selected;
+        const correctCount = state.records.filter(function (r) {
+          return r && r.correct;
+        }).length;
+        const progress = total ? ((state.index + 1) / total) * 100 : 0;
+        let prompt;
+        if (isFill) {
+          prompt = '填空题：按顺序填写每个空，全部填对才得分。不会可跳过，系统会给出答案并加入错题库。';
+        } else if (isMulti) {
+          prompt = '多选题：选出所有正确选项，全部选对才得分。不会可跳过，系统会给出答案并加入错题库。';
+        } else if (questionKind(question) === 'judge') {
+          prompt = '判断题：判断下列说法是否正确，点击选项作答。不会可跳过，系统会给出答案并加入错题库。';
+        } else {
+          prompt = '单选题：点击一个选项作答。不会可跳过，系统会给出答案并加入错题库。';
+        }
+        const nextLabel = state.index === total - 1 ? '查看本轮结果' : '下一题';
+        const inputArea = isFill
+          ? '<div class="fill-inputs" id="fillInputs"></div>'
+          : '<div class="options" id="options"></div>';
+
+        app.innerHTML =
+          '<section class="card" data-question-id="' + escapeHtml(question.id) + '">' +
+            '<div class="view-top">' +
+              '<button type="button" class="link-btn" id="quizHomeBtn">← 返回首页</button>' +
+              '<span class="view-title">' + (state.mode === 'review' ? '错题回顾' : '正常练习') + '</span>' +
+            '</div>' +
+            '<div class="quiz-top">' +
+              '<div class="counter">第 ' + (state.index + 1) + ' / ' + total + ' 题</div>' +
+              '<div class="score-chip">已答对 ' + correctCount + ' 题</div>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-bar" style="width:' + progress + '%"></div></div>' +
+            '<div class="tags">' +
+              '<span class="tag">' + escapeHtml(question.chapter) + '</span>' +
+              '<span class="tag ' + answerTagClass(question) + '">' + questionKindLabel(question) + '</span>' +
+              (state.mode === 'review' ? '<span class="tag review">错题回顾</span>' : '') +
+            '</div>' +
+            '<div class="question">' + escapeHtml(question.stem) + '</div>' +
+            '<p class="hint">' + prompt + '</p>' +
+            inputArea +
+            (answered ? feedbackHtml(question, record) : '') +
+            '<div class="actions" id="actions"></div>' +
+          '</section>';
+
+        document.getElementById('quizHomeBtn').addEventListener('click', goHomeFromQuiz);
+
+        if (isFill) {
+          const fillInputsEl = document.getElementById('fillInputs');
+          question.answers.forEach(function (_, index) {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'fill-input';
+            input.placeholder = question.answers.length > 1
+              ? '第 ' + (index + 1) + ' 空'
+              : '请输入答案';
+            input.autocomplete = 'off';
+            if (answered) {
+              input.value = Array.isArray(record.selected) ? (record.selected[index] || '') : '';
+              input.disabled = true;
+            }
+            fillInputsEl.appendChild(input);
+          });
+        } else {
+          const optionsEl = document.getElementById('options');
+
+          question.options.forEach(function (option) {
+            const isSelected = selected.has(option.label);
+            const isCorrect = question.answer.indexOf(option.label) !== -1;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option' + (isMulti ? ' multi' : '');
+            btn.dataset.label = option.label;
+            btn.dataset.text = option.text;
+            btn.innerHTML = '<span class="option-key">' + escapeHtml(option.label) + '</span>' +
+              '<span class="option-text">' + escapeHtml(option.text) + '</span>';
+
+            if (answered) {
+              if (isCorrect) btn.classList.add('correct');
+              if (isSelected && !isCorrect) btn.classList.add('wrong');
+              if (isSelected && isCorrect) btn.classList.add('selected');
+              btn.disabled = true;
+            } else if (isSelected) {
+              btn.classList.add('selected');
+            }
+
+            btn.addEventListener('click', function () {
+              onOptionClick(option.label);
+            });
+            optionsEl.appendChild(btn);
+          });
+        }
+
+        const actionsEl = document.getElementById('actions');
+
+        if (answered) {
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'btn btn-primary';
+          nextBtn.textContent = nextLabel;
+          nextBtn.addEventListener('click', onNext);
+          actionsEl.appendChild(nextBtn);
+        } else {
+          if (isFill) {
+            const submitFillBtn = document.createElement('button');
+            submitFillBtn.type = 'button';
+            submitFillBtn.className = 'btn btn-primary';
+            submitFillBtn.textContent = '提交答案';
+            submitFillBtn.addEventListener('click', onSubmitFill);
+            actionsEl.appendChild(submitFillBtn);
+          } else if (isMulti) {
+            const submitBtn = document.createElement('button');
+            submitBtn.type = 'button';
+            submitBtn.className = 'btn btn-primary';
+            submitBtn.textContent = state.selected.size
+              ? '提交答案（已选 ' + state.selected.size + ' 项）'
+              : '提交答案';
+            submitBtn.disabled = state.selected.size === 0;
+            submitBtn.addEventListener('click', onSubmitMulti);
+            actionsEl.appendChild(submitBtn);
+          }
+
+          const skipBtn = document.createElement('button');
+          skipBtn.type = 'button';
+          skipBtn.className = 'btn btn-ghost';
+          skipBtn.textContent = '跳过本题';
+          skipBtn.addEventListener('click', onSkip);
+          actionsEl.appendChild(skipBtn);
+        }
+      }
+
+      function onOptionClick(label) {
+        if (state.records[state.index]) return;
+        const question = state.questions[state.index];
+
+        if (question.type === 'multi') {
+          if (state.selected.has(label)) state.selected.delete(label);
+          else state.selected.add(label);
+          renderQuestion();
+        } else {
+          state.selected = new Set([label]);
+          finalizeAnswer();
+        }
+      }
+
+      function onSubmitMulti() {
+        if (!state.selected.size || state.records[state.index]) return;
+        finalizeAnswer();
+      }
+
+      function normalizeFillAnswer(value) {
+        return String(value || '').trim()
+          .normalize('NFKC')
+          .replace(/\s+/g, '')
+          .replace(/[，。；、（）()【】《》“”"'‘’]/g, '')
+          .toLowerCase();
+      }
+
+      function onSubmitFill() {
+        if (state.records[state.index]) return;
+        const question = state.questions[state.index];
+        const container = document.getElementById('fillInputs');
+        const inputs = Array.from(container.children).map(function (input) {
+          return (input.value || '').trim();
+        });
+        finalizeFillAnswer(question, inputs);
+      }
+
+      function finalizeFillAnswer(question, inputs) {
+        const correct = question.answers.every(function (answer, index) {
+          return normalizeFillAnswer(answer) === normalizeFillAnswer(inputs[index]);
+        });
+        if (!correct) recordWrong(question, inputs, false);
+        state.records[state.index] = { selected: inputs, correct: correct };
+        state.selected = new Set();
+        renderQuestion();
+      }
+
+      function onSkip() {
+        if (state.records[state.index]) return;
+        const question = state.questions[state.index];
+        recordWrong(question, [], true);
+        state.records[state.index] = { selected: [], correct: false, skipped: true };
+        state.selected = new Set();
+        renderQuestion();
+      }
+
+      function finalizeAnswer() {
+        const question = state.questions[state.index];
+        const selected = Array.from(state.selected).sort();
+        const correct = selected.join('') === question.answer.split('').sort().join('');
+        if (!correct) recordWrong(question, selected, false);
+        state.records[state.index] = { selected: selected, correct: correct };
+        state.selected = new Set();
+        renderQuestion();
+      }
+
+      function onNext() {
+        if (state.index < state.questions.length - 1) {
+          state.index += 1;
+          state.selected = new Set();
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          renderResult();
+        }
+      }
+
+      function renderResult() {
+        state.view = 'result';
+        const total = state.questions.length;
+        const isReview = state.mode === 'review';
+        const correctCount = state.records.filter(function (record) {
+          return record && record.correct;
+        }).length;
+        const percent = total ? Math.round((correctCount / total) * 100) : 0;
+        const wrongItems = [];
+
+        state.questions.forEach(function (question, index) {
+          const record = state.records[index];
+          if (!record || record.correct) return;
+          wrongItems.push(
+            '<div class="review-item">' +
+              '<div class="tags">' +
+                '<span class="tag">' + escapeHtml(question.chapter) + '</span>' +
+                '<span class="tag ' + answerTagClass(question) + '">' +
+                  questionKindLabel(question) +
+                '</span>' +
+              '</div>' +
+              '<div class="review-stem">' + escapeHtml(question.stem) + '</div>' +
+              '<div class="review-answer"><strong>你的答案：</strong>' +
+                userAnswerDisplay(question, record) + '</div>' +
+              '<div class="review-answer"><strong>正确答案：</strong>' +
+                correctAnswerDisplay(question) + '</div>' +
+            '</div>'
+          );
+        });
+
+        const reviewHtml = wrongItems.length
+          ? '<div class="review"><h3 class="review-title">本轮错题回顾（' + wrongItems.length + ' 道）</h3>' +
+            wrongItems.join('') + '</div>'
+          : '<p class="all-correct">本轮全部答对，太棒了！</p>';
+
+        const note = isReview
+          ? '正确率 ' + percent + '%。本轮从错题库单独抽题；答对不会自动移出错题库。'
+          : '正确率 ' + percent + '%。点击下方按钮重新抽取 20 题，已做过的题会尽量避开。';
+
+        app.innerHTML =
+          '<section class="card result-card">' +
+            '<div class="result-head">' +
+              '<div>' +
+                '<div class="eyebrow">本轮完成</div>' +
+                '<h2>' + (isReview ? '错题回顾结果' : '选择题练习结果') + '</h2>' +
+              '</div>' +
+              '<div class="score-number">' + correctCount + '<span>/' + total + '</span></div>' +
+            '</div>' +
+            '<p class="result-note">' + note + '</p>' +
+            reviewHtml +
+            '<div class="actions">' +
+              '<button type="button" class="btn btn-primary" id="restartBtn">' +
+                (isReview ? '再抽一轮错题' : '重新抽题（新一轮）') +
+              '</button>' +
+              (isReview
+                ? '<button type="button" class="btn btn-ghost" id="backWrongBtn">返回错题库</button>'
+                : '<button type="button" class="btn btn-ghost" id="resultHomeBtn">返回首页</button>') +
+            '</div>' +
+          '</section>';
+
+        document.getElementById('restartBtn').addEventListener('click', restartRound);
+        if (isReview) {
+          document.getElementById('backWrongBtn').addEventListener('click', renderWrongBank);
+        } else {
+          document.getElementById('resultHomeBtn').addEventListener('click', renderHome);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // 顶部题库统计
+      const typeCounts = BANK.meta.typeCounts || {};
+      const typeLabels = { single: '单选', multi: '多选', judge: '判断', fill: '填空' };
+      const typeParts = [];
+      ['single', 'multi', 'judge', 'fill'].forEach(function (key) {
+        if (typeCounts[key]) typeParts.push(typeLabels[key] + ' ' + typeCounts[key]);
+      });
+      const metaPills = ['题库 ' + (BANK.meta.total || ALL.length) + ' 题'];
+      if (typeParts.length) metaPills.push(typeParts.join(' / '));
+      metaPills.push(BANK.meta.coverageLabel || ('覆盖 ' + CHAPTERS.length + ' 章'));
+      bankMeta.innerHTML = metaPills.map(function (text) {
+        return '<span class="pill">' + escapeHtml(text) + '</span>';
+      }).join('');
+
+      document.title = (BANK.meta.subject || BANK.meta.title || '选择题练习') + ' · 选择题练习';
+      document.getElementById('pageEyebrow').textContent = BANK.meta.eyebrow || '选择题练习';
+      document.getElementById('pageTitle').textContent = BANK.meta.subject || BANK.meta.title || '学习题库';
+      document.getElementById('pageSubtitle').textContent = '选择题练习 · 每轮 20 题 · 随机抽题 · 答完即时显示答案';
+      document.getElementById('footerRule').textContent = BANK.meta.rule || '每轮 20 题；做过的题会尽量不重复。';
+
+      document.getElementById('resetUsedBtn').addEventListener('click', function () {
+        const ok = window.confirm('确定重置当前科目的抽题记录吗？清空后，之前做过的题可能再次被抽到；错题库不会被清空。');
+        if (!ok) return;
+        try {
+          localStorage.removeItem(STORAGE_KEYS.used);
+          localStorage.removeItem(STORAGE_KEYS.reviewUsed);
+        } catch (err) {
+          // 忽略本地存储不可用的情况
+        }
+        memorySets[STORAGE_KEYS.used] = [];
+        memorySets[STORAGE_KEYS.reviewUsed] = [];
+        window.alert('已重置抽题记录。');
+      });
+
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
